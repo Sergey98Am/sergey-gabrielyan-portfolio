@@ -1,166 +1,103 @@
-## Pages
+Every department belongs to one faculty, and every faculty and department has its own pages and menu.
 
-<ActionList
+<LinkGroup
+    showLabel={false}
     items={[
-        {
-            label: "Faculties and Departments",
-            text: "All faculties with their respective departments. This page is built for mobile and tablet screens; on desktop, a structured menu is used.",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/faculties-and-departments',
-                    label: 'Page',
-                },
-            ],
-        },
-        {
-            label: "Departments",
-            text: "Faculty-Related Departments",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/group/1/departments',
-                    label: 'Page',
-                },
-            ],
-        },
+        { href: "https://live-serggab-university.pantheonsite.io/faculties-and-departments", label: "Live page" },
+        { href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/field.field.group.department.field_department_faculty.yml", label: "Field YAML" },
     ]}
 />
 
-## Drupal Technical Details
+## On the live site
 
-### Relationships
+A department page, the departments of one faculty, and the full list.
 
-<ActionList
-    items={[
-        {
-            label: "Faculty → Department",
-            text: "Each Department is linked to exactly one Faculty via an Entity Reference field on the Department Group; this enforces a strict hierarchical structure and ensures no department exists without a parent faculty.",
-            dialogs: [
-                {
-                    label: 'Configuration - Entity Reference Field',
-                    title: 'Configuration - Entity Reference Field',
-                    description: 'This is the configuration of field_department_faculty in the Department Group Type, defining that a Department belongs to one Faculty.',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777373597/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Relationships/Faculty%20%E2%86%92%20Department/Configuration%20-%20Entity%20Reference%20Field/1.Configuration_-_Entity_Reference_Field_m4qzox.png",
-                            alt: "1. Configuration - Entity Reference Field"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777373597/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Relationships/Faculty%20%E2%86%92%20Department/Configuration%20-%20Entity%20Reference%20Field/2.Configuration_-_Entity_Reference_Field_jwydqz.png",
-                            alt: "2. Configuration - Entity Reference Field"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777374080/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Relationships/Faculty%20%E2%86%92%20Department/Configuration%20-%20Entity%20Reference%20Field/3.Configuration_-_Entity_Reference_Field_wbegco.png",
-                            alt: "3. Configuration - Entity Reference Field"
-                        },
-                    ]
-                },
-                {
-                    label: 'Department Form - Entity Reference Faculty',
-                    title: 'Department Form - Entity Reference Faculty',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777380737/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Relationships/Faculty%20%E2%86%92%20Department/Department%20Form%20-%20Entity%20Reference%20Faculty/Department_Form_-_Entity_Reference_Faculty_sci5xc.png",
-                            alt: "Department Form - Entity Reference Faculty"
-                        },
-                    ]
-                },
-            ],
-        },
-    ]}
-/>
+<DetailsBlock>
+    <DetailsModal
+        label="Live site"
+        title="On the live site"
+        slides={[
+            {
+                kind: "live",
+                caption: "Department of History, with its own menu",
+                shot: "Department of History page: hero and its own menu (/faculties/faculty-arts-humanities/department-history)",
+            },
+            {
+                kind: "live",
+                caption: "Departments of the Faculty of Arts & Humanities, as cards",
+                shot: "Departments of the Faculty of Arts & Humanities, card grid (/faculties/faculty-arts-humanities/departments)",
+            },
+            {
+                kind: "live",
+                caption: "All faculties with their departments",
+                shot: "Faculties and Departments: all faculties with their departments (/faculties-and-departments)",
+            },
+        ]}
+    />
+</DetailsBlock>
 
-### Views config
+## How it's built
 
-<ActionList
-    items={[
-        {
-            label: "Faculties and Departments page",
-            text: "Reversed relationship: Group referenced from the field_department_faculty field.",
-            dialogs: [
-                {
-                    label: 'Config',
-                    title: 'Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777384999/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/1._View_-_Faculties_and_Departments_page_smxzsn.png",
-                            alt: "1. View - Faculties and Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777385000/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/2._View_-_Faculties_and_Departments_page_w77lgc.png",
-                            alt: "2. View - Faculties and Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777385000/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/3._View_-_Faculties_and_Departments_page_mhcv43.png",
-                            alt: "3. View - Faculties and Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777385000/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/4._View_-_Faculties_and_Departments_page_yce16r.png",
-                            alt: "4. View - Faculties and Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777385001/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/5._View_-_Faculties_and_Departments_page_fc5law.png",
-                            alt: "5. View - Faculties and Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777385002/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Faculties%20and%20Departments%20page/6._View_-_Faculties_and_Departments_page_rfsafr.png",
-                            alt: "6. View - Faculties and Departments page"
-                        },
-                    ]
-                },
-            ],
-        },
-        {
-            label: "Departments page",
-            text: "Straight relationship: Group using field_department_faculty field.",
-            dialogs: [
-                {
-                    label: 'Config',
-                    title: 'Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777382951/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/1._View_-_Departments_page_zbmvix.png",
-                            alt: "1. View - Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777382961/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/2._View_-_Departments_page_adlitb.png",
-                            alt: "2. View - Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777382972/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/3._View_-_Departments_page_iij92v.png",
-                            alt: "3. View - Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777382982/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/4._View_-_Departments_page_fpgm9j.png",
-                            alt: "4. View - Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777382993/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/5._View_-_Departments_page_uhi9fe.png",
-                            alt: "5. View - Departments page"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777383003/Portfolio/SergGab%20University/Structure/Faculties%20and%20Departments/Drupal%20Technical%20Details/Views%20config/Departments%20page/6._View_-_Departments_page_dlu4en.png",
-                            alt: "6. View - Departments page"
-                        },
-                    ]
-                },
-            ],
-        },
-    ]}
-/>
+### One faculty per department
 
-### Contributed Modules Usage
+The Department group has a reference field to Faculty: one value, required, faculties only.
 
-<ActionList
-    items={[
-        {
-            label: "Group",
-        },
-        {
-            label: "Group Content Menus",
-        },
-    ]}
-/>
+<DetailsBlock>
+    <Relation from="Department" fromType="group" field="field_department_faculty" note="many → 1 · required" to="Faculty" toType="group" />
+    <FactCard
+        rows={[
+            ["Field", "Faculty (field_department_faculty)"],
+            ["Points to", "Faculty groups only"],
+            ["Values", "1"],
+            ["Required", "Yes"],
+        ]}
+    />
+    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/field.field.group.department.field_department_faculty.yml">Field YAML</YamlLink>
+    <DetailsModal
+        label="What the editor sees"
+        title="What the editor sees"
+        slides={[
+            {
+                kind: "admin",
+                caption: "The editor picks one faculty",
+                shot: "Add Department form: the Faculty field with one faculty picked",
+            },
+        ]}
+    />
+</DetailsBlock>
+
+### Two lists from one field
+
+Faculties and Departments joins each department to its faculty. Departments takes the faculty from the page address.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "How it finds the items", "Shows"]}
+        rows={[
+            ["Faculties and Departments", "Relationship: each department → its faculty", "Names, grouped by faculty"],
+            ["Departments of a faculty", "Contextual filter: the faculty from the page address", "Cards, 12 per page"],
+        ]}
+    />
+    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/views.view.faculties_and_departments.yml">Faculties and Departments View YAML</YamlLink>
+    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/views.view.departments.yml">Departments View YAML</YamlLink>
+</DetailsBlock>
+
+### Each unit works like a small site
+
+The Group module gives every faculty and department its own content, menu and roles.
+
+<DetailsBlock>
+    <Parts
+        name="Department"
+        type="group"
+        rows={[
+            ["Its own content", ["Documents", "Events", "News", "Pages", "People", "Videos"]],
+            ["Its own roles", ["Author", "Editor", "Administrator"]],
+            ["Its own menu", ["English", "Armenian"]],
+        ]}
+    />
+</DetailsBlock>
+
+## Modules
+
+<Chips items={["Group", "Group Content Menu", "Views"]} />
