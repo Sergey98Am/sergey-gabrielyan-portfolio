@@ -1,0 +1,107 @@
+Editors can run the whole site in Armenian: forms, labels, messages and the custom features are all translated, and the translations are deployed with the code.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Log in page in Armenian", href: "https://live-serggab-university.pantheonsite.io/hy/user/login", note: "The way into the Armenian admin" },
+            { label: "Home page in Armenian", href: "https://live-serggab-university.pantheonsite.io/hy" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### The language comes from the address
+
+The same page opens in English or Armenian, for visitors and editors alike.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["English pages have no prefix, Armenian pages start with /hy", "Language detection: URL path prefix"],
+            ["The admin pages follow the same rule", "/hy/admin/… opens the admin in Armenian"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### 1,154 translated settings
+
+Everything an editor reads in forms and lists, like field labels, help text and list titles, is part of the site's settings, and each one has an Armenian version.
+
+<DetailsBlock>
+    <FactTable
+        head={["What is translated", "Files"]}
+        rows={[
+            ["Field labels and help text", "255"],
+            ["Labels of built-in fields, like Title", "395"],
+            ["Groups, their roles and relationships", "67"],
+            ["Blocks", "52"],
+            ["Image styles", "52"],
+            ["Lists (Views)", "47"],
+            ["Everything else", "286"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Saved with the site’s settings, so they deploy like code", "Configuration Translation, stored in config/language/hy"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### The custom code speaks Armenian too
+
+Messages and labels written in the custom modules have their own Armenian files.
+
+<DetailsBlock>
+    <FactTable
+        head={["Custom module", "Strings"]}
+        rows={[
+            ["SergGab Common", "481"],
+            ["SergGab Groups", "40"],
+            ["SergGab Workflow", "34"],
+            ["SergGab External Data", "31"],
+            ["SergGab Search", "28"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Each module ships its own Armenian file", "translations/<module>.hy.po"],
+            ["Drupal imports them by itself", "“interface translation project” and server pattern in the .info.yml"],
+            ["Drupal and the contributed modules get theirs from drupal.org", "Interface Translation, remote and local sources"],
+            ["Strings changed by hand are never overwritten", "Customized translations kept on update"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+    ]}
+    core={["Language", "Interface Translation", "Configuration Translation", "Content Translation"]}
+/>
+
+</DetailsItem>

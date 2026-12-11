@@ -1,0 +1,97 @@
+Every person has a profile with their position, roles, office hours and contacts, listed for the whole site and for each unit they work in.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Staff", href: "https://live-serggab-university.pantheonsite.io/staff", note: "The list, with search and a role filter" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Employees and guests
+
+A profile is either an employee of the university or an external person, like a guest lecturer. Employees always need a role.
+
+<DetailsBlock>
+    <Explained
+        field="field_person_type"
+        introStart="A field on the profile, "
+        introEnd=" (a list), says which kind of person it is."
+        rows={[
+            ["An employee can’t be saved without at least one role", "Form validation for Employee"],
+            ["The role description shows up only when a role is picked, without reloading the form", "AJAX on the person form"],
+            ["Removing every role also clears the description, in every language", "Presave hook"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### What a profile holds
+
+Only the name and the kind of person are required, so a short profile still looks complete.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Their position and roles", "Text field + Taxonomy: Person roles"],
+            ["Where and when to find them", "Fields: Office, Office hours"],
+            ["How to reach them", "Fields: Email, Phone number"],
+            ["A photo and a short biography", "Media image + body"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Lists and colleagues
+
+Profiles fill a sitewide list, a list for each unit, and a short "colleagues" list on every profile.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/staff"]}
+        rows={[
+            ["Staff", "Everyone, A to Z, 12 per page", "Search, Role"],
+            ["A unit’s staff", "Only the people of the unit, taken from the page address", "Search, Role"],
+            ["Colleagues", "Up to four other employees of the same unit, on each profile", "None"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+    ]}
+    core={["Views", "Taxonomy", "Telephone"]}
+/>
+
+</DetailsItem>

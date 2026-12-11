@@ -1,0 +1,298 @@
+## Program Listings
+
+<ActionList
+    items={[
+        {
+            label: "Faculty-Related Programs",
+            links: [
+                {
+                    href: 'https://live-serggab-university.pantheonsite.io/faculty/arts-and-humanities',
+                    label: 'Page',
+                },
+            ],
+            dialogs: [
+                {
+                    label: 'Screenshot to Find in Page',
+                    title: 'Programs Screenshot',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777550067/Portfolio/SergGab%20University/Structure/Educational%20Programs/Program%20Listings/Faculty-Related%20Programs/Faculty-Related_Programs_xwyzgp.png",
+                            alt: "Faculty-Related Programs"
+                        },
+                    ]
+                },
+            ],
+        },
+        {
+            label: "Department-Related Programs",
+            links: [
+                {
+                    href: 'https://live-serggab-university.pantheonsite.io/department/history',
+                    label: 'Page',
+                },
+            ],
+            dialogs: [
+                {
+                    label: 'Screenshot to Find in Page',
+                    title: 'Programs Screenshot',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777550858/Portfolio/SergGab%20University/Structure/Educational%20Programs/Program%20Listings/Department-Related%20Programs/Department-Related_Programs_qiyjzs.png",
+                            alt: "Department-Related Programs"
+                        },
+                    ]
+                },
+            ],
+        },
+        {
+            label: "Program Degrees",
+            text: "Educational programs include undergraduate degrees – Bachelor of Arts, Bachelor of General Arts – and graduate degrees – Master of Arts, Master of Science – and so on.",
+            links: [
+                {
+                    href: 'https://live-serggab-university.pantheonsite.io/group/28',
+                    label: 'Page',
+                },
+            ],
+        },
+    ]}
+/>
+
+## Drupal Technical Details
+
+### Relationships
+
+Each Program is linked to exactly one Faculty and, optionally, to a Department through two Entity Reference fields—one for Faculty and one for Department—on the Educational Program Group. This structure enforces a strict hierarchy and ensures that no Program exists without a parent Faculty.
+
+### Form
+
+Department options are filtered based on the selected Faculty in the form.
+
+### Views config
+
+<ActionList
+    items={[
+        {
+            label: "Program Block by Faculty",
+            dialogs: [
+                {
+                    label: 'Config',
+                    title: 'Config',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554988/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/1._Program_Block_by_Faculty_ut6gib.png",
+                            alt: "1. Program Block by Faculty"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554990/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/2._Program_Block_by_Faculty_ckskl8.png",
+                            alt: "2. Program Block by Faculty"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554989/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/3._Program_Block_by_Faculty_rzod2i.png",
+                            alt: "3. Program Block by Faculty"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554990/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/4._Program_Block_by_Faculty_zhoale.png",
+                            alt: "4. Program Block by Faculty"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554991/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/5._Program_Block_by_Faculty_s9svap.png",
+                            alt: "5. Program Block by Faculty"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777554992/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Faculty/6._Program_Block_by_Faculty_z3hszs.png",
+                            alt: "6. Program Block by Faculty"
+                        },
+                    ]
+                },
+            ],
+        },
+        {
+            label: "Program Block by Department",
+            dialogs: [
+                {
+                    label: 'Config',
+                    title: 'Config',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567769/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/1._Program_Block_by_Department_gjzsug.png",
+                            alt: "1. Program Block by Department"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567770/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/2._Program_Block_by_Department_do885s.png",
+                            alt: "2. Program Block by Department"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567771/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/3._Program_Block_by_Department_vnziac.png",
+                            alt: "3. Program Block by Department"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567773/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/4._Program_Block_by_Department_kra8v1.png",
+                            alt: "4. Program Block by Department"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567775/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/5._Program_Block_by_Department_gxckuh.png",
+                            alt: "5. Program Block by Department"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777567777/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Block%20by%20Department/6._Program_Block_by_Department_b1hqng.png",
+                            alt: "6. Program Block by Department"
+                        },
+                    ]
+                },
+            ],
+        },
+        {
+            label: "Program Degrees",
+            text: "The Graduate Degrees view block is the same as the Undergraduate one; the only differences are the title, the filter criteria value for degree level (‘Graduate’ instead of ‘Undergraduate’), and the view machine name.",
+            dialogs: [
+                {
+                    label: 'Config',
+                    title: 'Config',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568690/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/1._Program_Degrees_skphxk.png",
+                            alt: "1. Program Degrees"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568693/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/2._Program_Degrees_scn0wm.png",
+                            alt: "2. Program Degrees"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568697/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/3._Program_Degrees_z0cklj.png",
+                            alt: "3. Program Degrees"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568702/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/4._Program_Degrees_tjkxp1.png",
+                            alt: "4. Program Degrees"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568706/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/5._Program_Degrees_nwfciv.png",
+                            alt: "5. Program Degrees"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777568710/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Program%20Degrees/6._Program_Degrees_juh73v.png",
+                            alt: "6. Program Degrees"
+                        },
+                    ]
+                },
+            ],
+        },
+        {
+            label: "Entity Reference",
+            text: "Entity reference view for faculty-related departments; it’s used in the Educational Program form through the Dependent Fields contrib module to choose departments related to the chosen faculty.",
+            dialogs: [
+                {
+                    label: 'View Config',
+                    title: 'View Config',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569852/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/1._Entity_Reference_q37lzc.png",
+                            alt: "1. Entity Reference"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569853/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/2._Entity_Reference_nqdr12.png",
+                            alt: "2. Entity Reference"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569855/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/3._Entity_Reference_q4a8go.png",
+                            alt: "3. Entity Reference"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569857/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/4._Entity_Reference_caflvs.png",
+                            alt: "4. Entity Reference"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569859/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/5._Entity_Reference_utmiog.png",
+                            alt: "5. Entity Reference"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777569861/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/6._Entity_Reference_nczzxx.png",
+                            alt: "6. Entity Reference"
+                        },
+                    ]
+                },
+                {
+                    label: 'Program Form',
+                    title: 'Program Form',
+                    modalCarousel: true,
+                    modalCarouselItems: [
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777570554/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/Program%20Form/1._Entity_Reference_-_Program_Form_mwhe9f.png",
+                            alt: "1. Program Form"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777570556/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/Program%20Form/2_Entity_Reference_-_Program_Form_bvtwxp.png",
+                            alt: "2. Program Form"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777570559/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/Program%20Form/3._Entity_Reference_-_Program_Form_f4b7oz.png",
+                            alt: "3. Program Form"
+                        },
+                        {
+                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777570562/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Views%20config/Entity%20Reference/Program%20Form/4._Entity_Reference_-_Program_Form_olnpds.png",
+                            alt: "4. Program Form"
+                        },
+                    ]
+                },
+            ],
+        },
+    ]}
+/>
+
+### Custom Module(s)
+
+<ActionList
+    items={[
+        {
+            label: "serggab_common",
+            items: [
+                {
+                    label: "Degree Selection",
+                    text: "During the creation of an Educational Program group, we select degrees that are stored as taxonomy terms.",
+                },
+                {
+                    label: "Automatic Degree Creation",
+                    text: "An Event Subscriber in the module automatically creates Degrees (Degree content type) that belong to that group based on the selected taxonomy terms.",
+                },
+                {
+                    label: "Result",
+                    text: "This approach allows each Program to have its own Degree content with a unique description and its own page.",
+                    dialogs: [
+                        {
+                            label: 'Taxonomy - Degrees',
+                            title: 'Taxonomy - Degrees',
+                            modalCarousel: true,
+                            modalCarouselItems: [
+                                {
+                                    slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777982052/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Custom%20Module%28s%29/Taxonomy%20-%20Degrees/1._Taxonomy_-_Degrees_bleclf.png",
+                                    alt: "1. Taxonomy - Degrees"
+                                },
+                                {
+                                    slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777982054/Portfolio/SergGab%20University/Structure/Educational%20Programs/Drupal%20Technical%20Details/Custom%20Module%28s%29/Taxonomy%20-%20Degrees/2._Taxonomy_-_Degrees_gxhpbu.png",
+                                    alt: "2. Taxonomy - Degrees"
+                                },
+                            ]
+                        },
+                        {
+                            label: 'Content Type - Degree',
+                            title: 'Content Type - Degree',
+                            modalCarousel: true,
+                            modalCarouselItems: [
+                                {
+                                    slide: "",
+                                    alt: "Image 1"
+                                },
+                            ]
+                        },
+                    ],
+                },
+            ],
+        },
+    ]}
+/>

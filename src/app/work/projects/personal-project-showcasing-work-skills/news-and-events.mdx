@@ -1,590 +1,130 @@
-## Overview
+News and events are listed for the whole site and for each faculty and department, and every item suggests related ones from the same place.
 
-Implemented pages with dynamic filtering and pagination without a full page reload, with the URL showing filter and pagination parameters. Each item automatically displays related News & Events based on shared categories, and both can also belong to Faculties/Departments/Programs. Events include timezone selection to avoid incorrect times when events happen in different time zones.
+<DetailsItem line={false}>
 
-## Pages
+## On the live site
 
-<ActionList
-    items={[
-        {
-            label: "News and Events",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/news',
-                    label: 'News Page',
-                },
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/events',
-                    label: 'Events Page',
-                },
-            ],
-        },
-        {
-            label: "Faculty-Related News/Events",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/group/1/news',
-                    label: 'News Page',
-                },
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/group/1/events',
-                    label: 'Events Page',
-                },
-            ],
-        },
-        {
-            label: "Department-Related News/Events",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/group/6/news',
-                    label: 'News Page',
-                },
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/group/6/events',
-                    label: 'Events Page',
-                },
-            ],
-        },
-        {
-            label: "Program-Related News/Events",
-            links: [
-                {
-                    href: 'https://www.notion.so/Faculties-and-Departments-316009fc25b580328f50c2bb65d3ce50',
-                    label: 'Page',
-                },
-            ],
-        },
-        {
-            label: "Related News/Events",
-            links: [
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/node/93',
-                    label: 'News Page',
-                },
-                {
-                    href: 'https://live-serggab-university.pantheonsite.io/node/192',
-                    label: 'Event Page',
-                },
-            ],
-            dialogs: [
-                {
-                    label: 'Screenshot to Find Related News in Page',
-                    title: 'Related News Screenshot',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777550067/Portfolio/SergGab%20University/Structure/Educational%20Programs/Program%20Listings/Faculty-Related%20Programs/Faculty-Related_Programs_xwyzgp.png",
-                            alt: "Faculty-Related Programs"
-                        },
-                    ]
-                },
-                {
-                    label: 'Screenshot to Find Related Events in Page',
-                    title: 'Related Events Screenshot',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777550067/Portfolio/SergGab%20University/Structure/Educational%20Programs/Program%20Listings/Faculty-Related%20Programs/Faculty-Related_Programs_xwyzgp.png",
-                            alt: "Faculty-Related Programs"
-                        },
-                    ]
-                },
-            ],
-        },
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "News", href: "https://live-serggab-university.pantheonsite.io/news", note: "Sitewide news, with filters" },
+            { label: "News of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/news", note: "One faculty's own news" },
+            { label: "One news item", href: "https://live-serggab-university.pantheonsite.io/news/arts-faculty-launches-global-collaboration", note: "With related news from its faculty" },
+            { label: "Events", href: "https://live-serggab-university.pantheonsite.io/events", note: "Sitewide events, with filters" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### For the unit or for the whole site
+
+News and events made in a faculty or department stay on that unit's pages, unless the editor asks to show them sitewide.
+
+<DetailsBlock>
+    <Explained
+        field="field_show_sitewide"
+        introStart="A checkbox on news and events, "
+        introEnd=", decides where an item is listed."
+        rows={[
+            ["New items in a unit start as the unit’s own", "Default: off"],
+            ["Ticking it also lists the item on the main News or Events page", "Needs a second approval first"],
+            ["Items made outside any unit are always sitewide, so the box is hidden", "Default: on, field hidden"],
+        ]}
+        note="The second approval is explained on the Sitewide Approval page."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists for each type
+
+The same news and events fill a sitewide list and one list per unit.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/news", "https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/events"]}
+        rows={[
+            ["News", "Sitewide news from everywhere", "Dates, Category"],
+            ["A unit’s news", "Only the unit’s own news, taken from the page address", "Dates, Category"],
+            ["Events", "Sitewide events from everywhere", "Dates, Category, Type, Audience"],
+            ["A unit’s events", "Only the unit’s own events", "Dates, Category, Type, Audience"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["News shows the newest first, events the soonest first", "Sort: by date"],
+            ["Every list is a search, so filters work together", "Search API views with facets"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Related items
+
+Under each news item or event, the site suggests others on the same topic, from the same place.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Up to five items that share at least one category", "Views contextual filter: the item’s terms, any of them"],
+            ["A unit’s item suggests the unit’s items, a sitewide item suggests sitewide ones", "Custom block picks the view display by Show sitewide"],
+            ["Never the item you are reading", "Contextual filter: node ID, excluded"],
+            ["Pinned items first, then the newest news or the soonest events", "Sort: Sticky, then date"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Events in any time zone
+
+An online event can happen anywhere, so its time is shown in the event's own time zone.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The time is shown where the event happens, with a label like “Berlin (GMT+2)”", "Smart Date field with a time zone"],
+            ["Ticking “Online event” hides the address, without reloading the form", "AJAX on the event form"],
+            ["Saving an online event clears an old address, in every language", "Presave hook"],
+            ["Each event has a category, a type and an audience", "Taxonomy: Categories, Type, Audience"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+        { name: "Smart Date", href: "https://www.drupal.org/project/smart_date" },
+        { name: "Address", href: "https://www.drupal.org/project/address" },
     ]}
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Views", "Taxonomy"]}
 />
 
-## Sitewide Option
-
-The Sitewide option allows a news or event to appear in the general site listings. If a news or event belongs to an academic unit, selecting the Sitewide checkbox makes it visible across the main site. If it is not linked to an academic unit, Sitewide is enabled automatically and the checkbox is hidden.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Form",
-            title: "Form",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-## Sticky Items
-
-Items marked as sticky appear first in the listing, ensuring higher visibility.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Form",
-            title: "Form",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-## International Approach (Events)
-
-When creating an event, a country can be selected as part of the address — enabling an international approach similar to real universities hosting global events.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Form",
-            title: "Form",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-## Timezone Selection (Events)
-
-Events require selecting the correct timezone during creation. This ensures the event time is stored and displayed accurately, especially for international events. Selecting the proper timezone prevents issues such as incorrect sorting, events appearing at the wrong hour, or mismatched times between the editor’s local timezone and the event’s actual location.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Form",
-            title: "Form",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-## Drupal Technical Details
-
-News and Events are independent content types (nodes) with their own standalone pages, and they are also enabled as Group relationships for Faculty/Department/Program groups, allowing each academic unit to have its own scoped News and Events.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Content Types - News/Event",
-            title: "Content Types - News/Event",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-        {
-            label: "Configuration - Group News/Event",
-            title: "Configuration - Group News/Event",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-### Views config
-
-<ActionList
-    items={[
-        {
-            label: "News: Main",
-            dialogs: [
-                {
-                    label: 'Listing Page Config',
-                    title: 'Listing Page Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602386/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/1._News_Listing_Page_Config_t3nywr.png",
-                            alt: "1. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602404/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/2._News_Listing_Page_Config_qvnhah.png",
-                            alt: "2. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602392/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/3._News_Listing_Page_Config_bi8m8t.png",
-                            alt: "3. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602375/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/4._News_Listing_Page_Config_qvebno.png",
-                            alt: "4. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602380/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/5._News_Listing_Page_Config_rh7qky.png",
-                            alt: "5. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778602398/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Listing%20Page%20Config/6._News_Listing_Page_Config_spqdvq.png",
-                            alt: "6. Listing Page Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Block Config',
-                    title: 'Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778593687/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/1._News_Block_Config_rxugtz.png",
-                            alt: "1. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777997623/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/2._News_Block_Config_rcgnu7.png",
-                            alt: "2. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777997628/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/3._News_Block_Config_euhdln.png",
-                            alt: "3. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777997633/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/4._News_Block_Config_ehq5tq.png",
-                            alt: "4. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777997638/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/5._News_Block_Config_qt8w9d.png",
-                            alt: "5. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1777997643/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Main/Block%20Config/6._News_Block_Config_exwnie.png",
-                            alt: "6. Block Config"
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            label: "News: Group (Faculty/Department)",
-            dialogs: [
-                {
-                    label: 'Listing Page Config',
-                    title: 'Listing Page Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594435/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/1._News_Group_Listing_Page_Config_tsgzas.png",
-                            alt: "1. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594439/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/2._News_Group_Listing_Page_Config_m6lolt.png",
-                            alt: "2. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594436/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/3._News_Group_Listing_Page_Config_t5y8yx.png",
-                            alt: "3. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594437/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/4._News_Group_Listing_Page_Config_ocvzgv.png",
-                            alt: "4. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594440/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/5._News_Group_Listing_Page_Config_eefbfs.png",
-                            alt: "5. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778594438/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/6._News_Group_Listing_Page_Config_pb8qxd.png",
-                            alt: "6. Listing Page Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Block Config',
-                    title: 'Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598650/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/1._News_Group_Block_Config_uig27a.png",
-                            alt: "1. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598645/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/2._News_Group_Block_Config_p7s9pa.png",
-                            alt: "2. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598652/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/3._News_Group_Block_Config_cz7rmv.png",
-                            alt: "3. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598647/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/4._News_Group_Block_Config_xteu75.png",
-                            alt: "4. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598656/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/5._News_Group_Block_Config_peryjs.png",
-                            alt: "5. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778598654/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/News:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/6._News_Group_Block_Config_ey2yne.png",
-                            alt: "6. Block Config"
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            label: "Events: Main",
-            dialogs: [
-                {
-                    label: 'Listing Page Config',
-                    title: 'Listing Page Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601431/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/1._Events_Listing_Page_Config_m3emeo.png",
-                            alt: "1. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601443/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/2._Events_Listing_Page_Config_yvffhd.png",
-                            alt: "2. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601424/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/3._Events_Listing_Page_Config_mnz5de.png",
-                            alt: "3. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601435/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/4._Events_Listing_Page_Config_aklaha.png",
-                            alt: "4. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601439/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/5._Events_Listing_Page_Config_eacuft.png",
-                            alt: "5. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778601427/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Listing%20Page%20Config/6._Events_Listing_Page_Config_qgeas4.png",
-                            alt: "6. Listing Page Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Block Config',
-                    title: 'Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603233/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/1._Events_Block_Config_zpwu4k.png",
-                            alt: "1. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603227/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/2._Events_Block_Config_tacmqm.png",
-                            alt: "2. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603203/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/3._Events_Block_Config_wikwlq.png",
-                            alt: "3. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603221/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/4._Events_Block_Config_cwjadq.png",
-                            alt: "4. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603209/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/5._Events_Block_Config_pkk9ln.png",
-                            alt: "5. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778603215/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Main/Block%20Config/6._Events_Block_Config_uy6ui4.png",
-                            alt: "6. Block Config"
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            label: "Events: Group (Faculty/Department/Program related)",
-            dialogs: [
-                {
-                    label: 'Listing Page Config',
-                    title: 'Listing Page Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604065/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/1._Events_Group_Listing_Config_ots2uu.png",
-                            alt: "1. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604072/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/2._Events_Group_Listing_Config_diybyl.png",
-                            alt: "2. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604047/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/3._Events_Group_Listing_Config_nlhwtu.png",
-                            alt: "3. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604042/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/4._Events_Group_Listing_Config_dbe99d.png",
-                            alt: "4. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604054/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/5._Events_Group_Listing_Config_ceatbp.png",
-                            alt: "5. Listing Page Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778604059/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Listing%20Page%20Config/6._Events_Group_Listing_Config_a0dvps.png",
-                            alt: "6. Listing Page Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Block Config',
-                    title: 'Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778597385/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/1._Events_Group_Block_Config_tupel0.png",
-                            alt: "1. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778595996/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/2._Events_Group_Block_Config_gbs083.png",
-                            alt: "2. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778595999/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/3._Events_Group_Block_Config_npw19z.png",
-                            alt: "3. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778596002/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/4._Events_Group_Block_Config_l6scnh.png",
-                            alt: "4. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778596000/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/5._Events_Group_Block_Config_saqw1u.png",
-                            alt: "5. Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778596003/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Events:%20Group%20%28Faculty-Department-Program%20related%29/Block%20Config/6._Events_Group_Block_Config_rljoc2.png",
-                            alt: "6. Block Config"
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            label: "Related News/Events - Single News/Event Page",
-            text: "Group News/Events do not appear on the main News/Events listing page unless the sitewide boolean is checked. The same logic applies to Related News/Events: if a single News/Events item belongs to a group, only related News/Events from that same group is displayed on the single News/Events page. This is handled using two separate blocks: one for sitewide News/Events and another for group-related News/Events.",
-            dialogs: [
-                {
-                    label: 'News - Block Config',
-                    title: 'News - Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765026/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/1._News_-_Block_Config_vj2hrf.png",
-                            alt: "1. News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765027/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/2._News_-_Block_Config_neqlfb.png",
-                            alt: "2. News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765027/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/3._News_-_Block_Config_gxx7qf.png",
-                            alt: "3. News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765027/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/4._News_-_Block_Config_omxacj.png",
-                            alt: "4. News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765027/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/5._News_-_Block_Config_kreu4i.png",
-                            alt: "5. News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765028/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20-%20Block%20Config/6._News_-_Block_Config_ezofpl.png",
-                            alt: "6. News - Block Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Group News - Block Config',
-                    title: 'Group News - Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765682/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/1._News_Group_-_Block_Config_ti4dpq.png",
-                            alt: "1. Group News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765681/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/2._News_Group_-_Block_Config_puwjvm.png",
-                            alt: "2. Group News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765681/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/3._News_Group_-_Block_Config_kizcxl.png",
-                            alt: "3. Group News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765682/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/4._News_Group_-_Block_Config_irhkmi.png",
-                            alt: "4. Group News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765683/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/5._News_Group_-_Block_Config_cufuwz.png",
-                            alt: "5. Group News - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778765681/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/News%20Group%20-%20Block%20Config/6._News_Group_-_Block_Config_qch5tv.png",
-                            alt: "6. Group News - Block Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Events - Block Config',
-                    title: 'Events - Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764008/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/1._Events_-_Blcok_Config_cogg5n.png",
-                            alt: "1. Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764012/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/2._Events_-_Blcok_Config_sl8om2.png",
-                            alt: "2. Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764009/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/3._Events_-_Blcok_Config_gpsh7c.png",
-                            alt: "3. Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764014/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/4._Events_-_Blcok_Config_rjywbh.png",
-                            alt: "4. Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764011/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/5._Events_-_Blcok_Config_bedybj.png",
-                            alt: "5. Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764016/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20-%20Block%20Config/6._Events_-_Blcok_Config_vpfugh.png",
-                            alt: "6. Events - Block Config"
-                        },
-                    ],
-                },
-                {
-                    label: 'Group Events - Block Config',
-                    title: 'Group Events - Block Config',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764032/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/1._Events_Group_-_Block_Config_ke2n5l.png",
-                            alt: "1. Group Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764033/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/2._Events_Group_-_Block_Config_jc0wak.png",
-                            alt: "2. Group Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764034/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/3._Events_Group_-_Block_Config_cemtuk.png",
-                            alt: "3. Group Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764035/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/4._Events_Group_-_Block_Config_g7vocv.png",
-                            alt: "4. Group Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764038/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/5._Events_Group_-_Block_Config_jnbxvi.png",
-                            alt: "5. Group Events - Block Config"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/v1778764037/Portfolio/SergGab%20University/Structure/News%20and%20Events/Drupal%20Technical%20Details/Views%20Config/Related%20News-Events%20-%20Single%20News-Event%20Page/Events%20Group%20-%20Block%20Config/6._Events_Group_-_Block_Config_bnnxve.png",
-                            alt: "6. Group Events - Block Config"
-                        },
-                    ],
-                },
-            ],
-        },
-    ]}
-/>
-
-### Contributed Modules Usage
-
+</DetailsItem>

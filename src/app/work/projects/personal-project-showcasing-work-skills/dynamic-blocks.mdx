@@ -1,0 +1,119 @@
+Editors add live lists of news, events or programs to a page, and choose to show them as a carousel, a grid or a list. The lists update by themselves.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Home page", href: "https://live-serggab-university.pantheonsite.io/", note: "Sitewide news and events" },
+            { label: "Faculty of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities", note: "The faculty's own news and events" },
+            { label: "Department of History", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/department-history", note: "Its programs, news and events" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### A component that holds a live list
+
+The "Block" component places a Drupal block inside the page. The block is a list that always shows the latest content.
+
+<DetailsBlock>
+    <Relation from="Block" fromType="paragraph" label="shows" to="News, Events or Programs" toType="block" />
+    <Explained
+        rows={[
+            ["The editor picks the list and its settings right in the page form", "Block Field module"],
+            ["A short list of up to five items", "Views block displays"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Only the lists that fit the page
+
+Each kind of page offers only the lists that make sense on it, so editors can't place the wrong one.
+
+<DetailsBlock>
+    <FactTable
+        head={["Page", "Lists the editor can add"]}
+        rows={[
+            ["Basic page, Site Section", "Sitewide News, Sitewide Events"],
+            ["Faculty, Department", "The unit’s News, the unit’s Events, Programs by level"],
+            ["Educational program", "The program’s degrees, by level"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["The other blocks are removed from the choice", "Custom widget alter, allowed blocks per page type"],
+            ["A unit’s lists take the unit from the page address", "Contextual filter: group from URL"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Carousel, grid or list
+
+The same list can look different on each page. The editor chooses the layout for each block.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Every list block gets a Layout setting: Carousel, Grid or List", "Core Views block class replaced via hook_block_alter()"],
+            ["The theme draws the list with the chosen layout", "Layout passed to the view’s template"],
+            ["Nothing changes in Views itself", "Only the block plugin is extended"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### New units start ready
+
+A new faculty or department doesn't start empty. Its page already has its programs, news and events.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["A new unit gets three blocks: Programs by level, News and Events", "Group presave hook"],
+            ["A new program gets its degrees, by level", "Group presave hook"],
+            ["The blocks are added on top, and editors can move or remove them", "Regular components in the page"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Block Field", href: "https://www.drupal.org/project/block_field" },
+        { name: "Paragraphs", href: "https://www.drupal.org/project/paragraphs" },
+    ]}
+    custom={[
+        { name: "SergGab Views", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_views" },
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+        { name: "SergGab Groups", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_groups" },
+    ]}
+    core={["Views"]}
+/>
+
+</DetailsItem>

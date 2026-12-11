@@ -1,0 +1,128 @@
+A conference is a small site of its own, organized by a faculty, a department or a section, with its dates, venue and a countdown to the start.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Conferences", href: "https://live-serggab-university.pantheonsite.io/conferences", note: "Every sitewide conference" },
+            { label: "Conferences of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/conferences", note: "Only the ones the faculty organizes" },
+            { label: "Contemporary Art Practices and Criticism", href: "https://live-serggab-university.pantheonsite.io/conferences/conference-contemporary-art-practices-and-criticism", note: "One conference, organized by the faculty" },
+            { label: "Global Forum on AI and Society", href: "https://live-serggab-university.pantheonsite.io/conferences/global-forum-artificial-intelligence-and-society", note: "Another conference" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Organized by a unit
+
+A conference can name the faculty, department or section that organizes it, or be run by the university as a whole.
+
+<DetailsBlock>
+    <Relation from="Conference" fromType="group" label="organized by" to="Faculty, Department or Section" toType="group" />
+    <Explained
+        field="field_conference_ref_organizer"
+        introStart="A field on the conference, "
+        introEnd=" (an entity reference), names its organizer."
+        rows={[
+            ["Only a faculty, a department or a section can be picked", "Target: Faculty, Department and Site Section groups"],
+            ["A conference has at most one organizer", "Cardinality: 1"],
+            ["A conference can have no organizer", "Required: No"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### The organizer's staff run it
+
+Nobody has to be added to a conference by hand. The people who run the organizing unit get the same role in its conferences.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["A unit’s author, editor and administrator get the matching role in its conferences", "Custom group permission calculator"],
+            ["Conferences with no organizer are handled by central editors", "Site Editors get their menu permissions"],
+            ["A conference is listed sitewide only after a central editor approves it", "Show sitewide + Sitewide Approval"],
+        ]}
+    />
+    <Parts
+        nodes={[{ name: "Conference", type: "group" }]}
+        rows={[
+            ["Its own content", ["Pages"]],
+            ["Its own menu", ["English", "Armenian"]],
+            ["Its staff", ["Unit Author", "Unit Editor", "Unit Administrator"]],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists
+
+The same conferences fill a sitewide list and a list on each organizer's pages.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/conferences", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/conferences"]}
+        rows={[
+            ["Conferences", "Sitewide conferences from everywhere", "Search, Dates"],
+            ["A unit’s conferences", "Only the ones the unit organizes, taken from the page address", "Search, Dates"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### A countdown and the dates
+
+The conference page counts down to the start, and also shows the dates in plain words.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["A countdown to the start, which says “Ended!” afterwards", "Formatter: FlipDown"],
+            ["The same date shown a second time, as plain dates", "A read-only copy of the date field"],
+            ["The copy is needed because Drupal shows each field only once per page", "Computed field from hook_entity_bundle_field_info()"],
+            ["Dates keep their time zone", "Smart Date field"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Group Content Menu", href: "https://www.drupal.org/project/group_content_menu" },
+        { name: "Smart Date", href: "https://www.drupal.org/project/smart_date" },
+        { name: "FlipDown", href: "https://www.drupal.org/project/flipdown" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+    ]}
+    custom={[
+        { name: "SergGab Groups", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_groups" },
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+/>
+
+</DetailsItem>

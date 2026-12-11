@@ -1,0 +1,104 @@
+Every list on the site has the same filter bar. Results update without reloading the page, and the filters stay in the address, so a filtered list can be shared.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "News", href: "https://live-serggab-university.pantheonsite.io/news", note: "Search, dates and categories" },
+            { label: "Events", href: "https://live-serggab-university.pantheonsite.io/events", note: "Four filters together" },
+            { label: "Publications", href: "https://live-serggab-university.pantheonsite.io/publications", note: "The same bar on outside data" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Each list has its own index
+
+Every list searches its own small index, so its filters match its content.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/documents", "https://live-serggab-university.pantheonsite.io/videos", "https://live-serggab-university.pantheonsite.io/staff", "https://live-serggab-university.pantheonsite.io/conferences", "https://live-serggab-university.pantheonsite.io/publications"]}
+        rows={[
+            ["News", "Search, Dates, Category"],
+            ["Events", "Search, Dates, Category, Type, Audience"],
+            ["Documents", "Search, Dates, Type"],
+            ["Videos", "Search, Dates, Category"],
+            ["Staff", "Search, Role"],
+            ["Conferences", "Search, Dates"],
+            ["Publications", "Search, Years, Type, Language"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Six indexes for the lists, one more for the site search", "Search API, database backend"],
+            ["A unit’s list reuses the same index, limited to the unit", "Contextual filter from the page address"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### No reload, and easy to share
+
+Filtering feels instant, and the address always matches what is on screen.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Results change without reloading the page", "Views AJAX"],
+            ["The filters are written into the address, so Back works and links can be shared", "Views AJAX History"],
+            ["Each choice shows how many items it has", "Facets inside the Views filter form"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### One filter bar for every list
+
+All lists use one theme component, so they look and work the same.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The bar is built from each list’s own filter form", "Single Directory Component: filter-bar"],
+            ["Dates: a quick choice or a range picked in a calendar", "Custom date picker for days, months or years"],
+            ["Long lists of choices have their own search box", "“Find …” inside the dropdown"],
+            ["On phones the filters open full screen, with one Apply button", "Same component, phone layout"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+        { name: "Better Exposed Filters", href: "https://www.drupal.org/project/better_exposed_filters" },
+        { name: "Views AJAX History", href: "https://www.drupal.org/project/views_ajax_history" },
+    ]}
+    core={["Views"]}
+/>
+
+</DetailsItem>

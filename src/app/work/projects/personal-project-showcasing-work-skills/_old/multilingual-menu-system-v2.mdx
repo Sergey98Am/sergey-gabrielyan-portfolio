@@ -1,0 +1,43 @@
+## Overview
+
+Built separate English and Armenian menus for both main and local (page-specific) navigation, allowing full navigation control with different counts and ordering per language and avoiding forced translation when no equivalent exists.
+
+<LinkGroup
+    items={[
+        {
+            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
+            label: "Main Menu - English",
+        },
+        {
+            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
+            label: "Main Menu - Armenian",
+        },
+        {
+            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
+            label: "Local (page-specific) Menu - English",
+        },
+        {
+            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
+            label: "Local (page-specific) Menu - Armenian",
+        },
+    ]}
+/>
+
+<LightboxCarouselModal
+    items={[
+        {
+            label: "Main Menu",
+            title: "Main Menu",
+            items: [
+                { slide: <img src="/img1.jpg" /> },
+            ],
+        },
+        {
+            label: "Local (page-specific) Menu",
+            title: "Local (page-specific) Menu",
+            items: [
+                { slide: <img src="/img1.jpg" /> },
+            ],
+        },
+    ]}
+/>
