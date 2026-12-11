@@ -2,6 +2,41 @@
 
 // ---------- Item block, diagrams and summaries ----------
 
+// ---------- Spacing of an item: title, description, content ----------
+
+// A flex column, so the margins of the description apply.
+.item {
+    display: flex;
+    flex-direction: column;
+}
+
+// A thin line above each item of "How it's built".
+.itemLine {
+    margin-top: 8px;
+    border-top: 1px solid var(--neutral-alpha-medium);
+}
+
+// The heading row (Once UI gives it 12px below): the description sits right under it.
+.item > :first-child {
+    margin-bottom: 4px;
+}
+
+// The description (Once UI Text, a span with 8px above and 12px below).
+.item > span {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.item > span + span {
+    margin-top: 12px;
+}
+
+// The content starts a bit further down than the description.
+.item > .block,
+.item > .modules {
+    margin-top: 20px;
+}
+
 .block {
     display: flex;
     flex-direction: column;
@@ -26,6 +61,7 @@
 
 .node small,
 .parts small,
+.modules small,
 .link small {
     font-family: var(--font-code);
     font-size: 12px;
@@ -74,10 +110,54 @@
     }
 }
 
+// Phones: the boxes stay in one row with a short arrow, and the field name
+// and its note go under them, so the name never breaks in the middle of a word.
+@include s {
+    .relation {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 10px;
+        row-gap: 6px;
+        align-items: center;
+    }
+
+    .relation > .link {
+        display: contents;
+
+        i {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        span {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            overflow-wrap: normal;
+        }
+
+        small {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            text-align: center;
+        }
+    }
+
+    .relation > .node:last-child {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
+
 .parts {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+}
+
+.nodes {
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
@@ -88,7 +168,14 @@
     gap: 6px;
 
     small {
-        min-width: 112px;
+        min-width: 132px;
+    }
+
+    // On phones the label sits above its chips, the same in every row.
+    @include s {
+        small {
+            flex-basis: 100%;
+        }
     }
 
     ul {
@@ -108,6 +195,35 @@
     border-radius: 999px;
     font-size: 13px;
     color: var(--neutral-on-background-strong);
+}
+
+.modules {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 16px;
+}
+
+// A chip that is a link: blue text, no underline until hover.
+.partsRow li.linkChip {
+    padding: 0;
+
+    a {
+        display: block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        color: var(--brand-on-background-medium);
+        text-decoration: none;
+    }
+
+    a:hover {
+        background: var(--brand-alpha-weak);
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--brand-solid-medium);
+        outline-offset: 2px;
+    }
 }
 
 .chips {
@@ -190,8 +306,204 @@
         font-weight: 600;
     }
 
+    tbody th a {
+        color: var(--brand-on-background-medium);
+        text-decoration: none;
+    }
+
+    tbody th a:hover {
+        text-decoration: underline;
+    }
+
     tbody tr:last-child > * {
         border-bottom: 0;
+    }
+
+    // Phones: a card for each row, with the row heading in a shaded strip
+    // and each cell under its gray column name.
+    @include s {
+        table,
+        tbody,
+        tr,
+        th,
+        td {
+            display: block;
+            width: 100%;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tbody tr {
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--neutral-alpha-medium);
+        }
+
+        tbody tr:last-child {
+            border-bottom: 0;
+        }
+
+        tbody th {
+            margin-bottom: 2px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--neutral-alpha-medium);
+            background: var(--neutral-alpha-weak);
+            font-size: 15px;
+        }
+
+        tbody tr:last-child > th {
+            border-bottom: 1px solid var(--neutral-alpha-medium);
+        }
+
+        tbody td {
+            margin-top: 10px;
+            padding: 0 12px;
+            border-bottom: 0;
+        }
+
+        td::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12.5px;
+            color: var(--neutral-on-background-weak);
+        }
+    }
+}
+
+// ---------- Workflow ----------
+
+.workflow {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+}
+
+.lane {
+    display: grid;
+    gap: 8px;
+}
+
+.laneLabel {
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--neutral-on-background-weak);
+}
+
+// Laptop: one line per lane, state → state → state.
+.steps {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stepItem {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+
+    &:last-child {
+        flex: 0 0 auto;
+    }
+}
+
+.state {
+    flex: none;
+    max-width: 120px;
+    padding: 6px 12px;
+    border: 1px solid var(--neutral-alpha-medium);
+    border-radius: 12px;
+    background: var(--neutral-alpha-weak);
+    color: var(--neutral-on-background-strong);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.move {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+
+    i {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: var(--brand-on-background-medium);
+    }
+
+    i::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: -4px;
+        border-left: 8px solid var(--brand-on-background-medium);
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+    }
+
+    small {
+        font-size: 12px;
+        color: var(--neutral-on-background-weak);
+        text-align: center;
+    }
+}
+
+.action {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--brand-on-background-medium);
+    text-align: center;
+}
+
+.workflowNote {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--neutral-on-background-weak);
+}
+
+// Phone: the steps go down, each move beside a line.
+@include s {
+    .steps {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stepItem {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .state {
+        max-width: none;
+    }
+
+    .move {
+        justify-items: start;
+        margin: 4px 0 4px 16px;
+        padding: 6px 0 6px 14px;
+        border-left: 2px solid var(--brand-on-background-medium);
+
+        i {
+            display: none;
+        }
+
+        small {
+            text-align: left;
+        }
+    }
+
+    .action {
+        text-align: left;
     }
 }
 
@@ -458,6 +770,31 @@
     }
 }
 
+.captionRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+
+.pageLink {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brand-on-background-medium);
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--brand-solid-medium);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
 .caption {
     margin: 0;
     text-align: center;
@@ -499,4 +836,181 @@
     display: flex;
     justify-content: center;
     margin-top: 4px;
+}
+
+// ---------- Live site links ----------
+
+.liveLinks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+        display: grid;
+        gap: 4px;
+        height: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--neutral-alpha-medium);
+        border-radius: 12px;
+        background: var(--neutral-alpha-weak);
+        text-decoration: none;
+        transition: border-color 0.15s ease;
+    }
+
+    a:hover {
+        border-color: var(--brand-alpha-strong);
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--brand-on-background-medium);
+        outline-offset: 2px;
+    }
+}
+
+.liveLabel {
+    font-weight: 500;
+    color: var(--brand-on-background-medium);
+}
+
+.liveNote {
+    font-size: 14px;
+    color: var(--neutral-on-background-weak);
+}
+
+// ---------- Settings explained in plain words ----------
+
+// Plain words on a Relation arrow ("belongs to"), instead of the code font.
+.link span.linkLabel {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.explained {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 10px;
+    }
+
+    li > span {
+        color: var(--brand-on-background-medium);
+    }
+
+    p {
+        margin: 0;
+        line-height: 1.5;
+        color: var(--neutral-on-background-strong);
+    }
+
+    code {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-code);
+        font-size: 13px;
+        color: var(--neutral-on-background-weak);
+    }
+}
+
+.explainedWrap {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+}
+
+.explainedIntro {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--neutral-on-background-strong);
+
+    code {
+        font-family: var(--font-code);
+        font-size: 14px;
+        color: var(--brand-on-background-medium);
+        overflow-wrap: anywhere;
+    }
+}
+
+// Box style: no border, a filled box (dark) or a white box (light),
+// sitting on a thin baby-blue base line (1.5px on cards, 1px on small boxes).
+.node,
+.state,
+.liveLinks a,
+.table {
+    border: 0;
+    border-radius: 12px;
+}
+
+.liveLinks a,
+.table {
+    margin-bottom: 4px;
+}
+
+.partsRow li {
+    border: 0;
+    border-radius: 8px;
+}
+
+.partsRow li.linkChip a {
+    border: 0;
+}
+
+:global([data-theme="dark"]) {
+    .node,
+    .state,
+    .liveLinks a,
+    .table {
+        background: var(--neutral-background-medium);
+        box-shadow: 0 1.5px 0 rgba(168, 203, 239, 0.6);
+    }
+
+    .partsRow li {
+        background: var(--neutral-background-medium);
+    }
+
+    .node,
+    .state,
+    .partsRow li {
+        box-shadow: 0 1px 0 rgba(168, 203, 239, 0.6);
+    }
+}
+
+:global([data-theme="light"]) {
+    .node,
+    .state,
+    .liveLinks a,
+    .table {
+        background: #fff;
+        box-shadow: 0 1.5px 0 #b8d7ff;
+    }
+
+    .partsRow li {
+        background: #fff;
+    }
+
+    .node,
+    .state,
+    .partsRow li {
+        box-shadow: 0 1px 0 #b8d7ff;
+    }
+
+    .table th,
+    .table td,
+    .table tbody th {
+        background: transparent;
+    }
+
+    .table tr > * {
+        border-color: #eaf0f6;
+    }
 }
