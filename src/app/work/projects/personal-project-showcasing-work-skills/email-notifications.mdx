@@ -1,0 +1,80 @@
+Five emails follow content through the workflow: reviewers get the requests, and authors hear the result. Reviewers choose which requests they get.
+
+## How it's built
+
+<DetailsItem>
+
+### Five emails
+
+Each step that needs someone's attention sends one email.
+
+<DetailsBlock>
+    <FactTable
+        head={["Email", "Sent when", "Goes to"]}
+        rows={[
+            ["Review requested", "Submit for Review", "The editors and administrators of the content’s unit, or central editors for content outside units"],
+            ["Sitewide approval requested", "Submit for Sitewide Approval", "Central editors and site administrators"],
+            ["Published", "Publish", "The author"],
+            ["Published sitewide", "Approve and Publish Sitewide", "The author"],
+            ["Sent back to draft", "Send Back", "The author, so they can fix it"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Only the right people
+
+A review request for a department's news goes to that department's editors, not to every editor on the site.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Reviewers are found from the unit the content belongs to", "Recipients from the group’s staff roles"],
+            ["A program or conference asks the editors of its unit", "Followed through the unit reference"],
+            ["Each person gets their own copy", "One email per recipient"],
+            ["No email when a published page is only updated", "Published to published is skipped"],
+            ["The subject says what happened and to what, like “Review requested - News: …”", "Custom tokens for the type and title"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Reviewers choose what they get
+
+Nobody has to ask an administrator to stop the review emails.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Reviewers tick the requests they want in their account settings", "Checkboxes added to the user form"],
+            ["Everyone starts with all emails on", "No saved choice counts as on"],
+            ["Unit editors choose their unit’s review requests, central editors also the sitewide ones", "Options depend on the person’s roles"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Content Moderation Notifications", href: "https://www.drupal.org/project/content_moderation_notifications" },
+        { name: "SMTP Authentication Support", href: "https://www.drupal.org/project/smtp" },
+        { name: "Token", href: "https://www.drupal.org/project/token" },
+    ]}
+    custom={[
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Content Moderation"]}
+/>
+
+</DetailsItem>

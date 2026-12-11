@@ -1,231 +1,118 @@
-## Overview
+Every image is cut and sized for the screen it is shown on, so phones load small files and large screens stay sharp. Editors choose the crop for each shape themselves.
 
-Implemented a performance-focused system that allows the browser to load the most suitable image size based on screen size.
+<DetailsItem line={false}>
 
-## Types of Responsive Image Optimization
+## On the live site
 
-<ActionList
-    items={[
-        {
-            label: "Art Direction",
-            text: "Applied differently cropped images based on device size (Desktop/Tablet/Mobile).",
-            dialogs: [
-                {
-                    label: 'Example - Window',
-                    title: 'Example',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 1/v1769539331/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/1_qm1n38.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 2/v1769539571/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/2_nyxfvm.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 3/v1769539704/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/3_o8hepa.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 4/v1769540289/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/4_grkrgn.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 5/v1769540428/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/5_fpheez.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 6/v1769540516/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/6_iq1xzk.png",
-                            alt: "Image 1"
-                        },
-                    ],
-                },
-            ],
-            links: [
-                {
-                    href: 'https://www.notion.so/Faculties-and-Departments-316009fc25b580328f50c2bb65d3ce50',
-                    label: 'Example - Page',
-                },
-            ],
-        },
-        {
-            label: "Resolution Switching",
-            text: "Rendered the same image aspect ratio in different resolutions across various devices in the following cases.",
-            dialogs: [
-                {
-                    label: 'Example - Window',
-                    title: 'Example',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 1/v1769539331/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/1_qm1n38.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 2/v1769539571/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/2_nyxfvm.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 3/v1769539704/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/3_o8hepa.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 4/v1769540289/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/4_grkrgn.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 5/v1769540428/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/5_fpheez.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 6/v1769540516/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/6_iq1xzk.png",
-                            alt: "Image 1"
-                        },
-                    ],
-                },
-            ],
-            links: [
-                {
-                    href: 'https://www.notion.so/Faculties-and-Departments-316009fc25b580328f50c2bb65d3ce50',
-                    label: 'Example - Page',
-                },
-            ],
-        },
-        {
-            label: "WebP Conversion",
-            text: "Converted images to WebP format to reduce file size while keeping high visual quality.",
-            dialogs: [
-                {
-                    label: 'Example - Window',
-                    title: 'Example',
-                    modalCarousel: true,
-                    modalCarouselItems: [
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 1/v1769539331/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/1_qm1n38.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 2/v1769539571/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/2_nyxfvm.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 3/v1769539704/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/3_o8hepa.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 4/v1769540289/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/4_grkrgn.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 5/v1769540428/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/5_fpheez.png",
-                            alt: "Image 1"
-                        },
-                        {
-                            slide: "https://res.cloudinary.com/dpgad7fog/image/upload/t_View - Faculties and Departments - 6/v1769540516/Portfolio/SergGab%20University/View%20Structure/Faculties%20and%20Departments/6_iq1xzk.png",
-                            alt: "Image 1"
-                        },
-                    ],
-                },
-            ],
-    },
+Open the real pages on the live site. Resize the window to see the images change.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "About", href: "https://live-serggab-university.pantheonsite.io/about", note: "A banner that changes shape per screen" },
+            { label: "Faculty of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities", note: "Cards that load the right size" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### A different shape for each screen
+
+A wide banner would be a thin strip on a phone. So the hero image changes its shape, not only its size, as the screen gets smaller.
+
+<DetailsBlock>
+    <FactTable
+        head={["Screen", "Shape of a short hero image"]}
+        rows={[
+            ["Phone", "Portrait, 4:5"],
+            ["Small tablet, from 640 px", "Square, 1:1"],
+            ["Tablet and laptop, from 768 px", "Ultra-wide, 21:9"],
+            ["Large screen, from 1280 px", "Super-wide, 32:9"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["The browser picks the source that matches the screen", "Art direction: <picture> with a source per breakpoint"],
+            ["Each source also has a double-size file for sharp screens", "Multipliers: 1x and 2x"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### The right size for each card
+
+Cards keep their shape on every screen, but a card on a phone is wider than one in a row of three. The browser picks the smallest file that still looks sharp.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Each card image comes in several widths", "srcset with 1024, 1280 and 1536 px files"],
+            ["The page tells the browser how wide the card will be", "sizes, e.g. 100vw on phones, 33vw in a row of three"],
+            ["11 responsive styles work this way, 10 change shape", "Resolution switching and art direction"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Editors crop each shape
+
+A crop that works for a wide banner can cut off a face in a square. So editors set the crop for every shape when they upload an image.
+
+<DetailsBlock>
+    <Parts
+        nodes={[{ name: "Image", type: "media" }]}
+        rows={[
+            ["Seven crops", ["32:9", "21:9", "16:9", "3:2", "1:1", "4:5", "2:3"]],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["The crops are set in the upload form, with a preview", "Image Widget Crop, media type “Image (Image Widget Crop)”"],
+            ["Each image style uses the crop of its shape", "Crop effect in 45 of the 52 image styles"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Smaller files
+
+The files themselves are made as small as possible.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Every resized image is saved as WebP", "Convert effect in all 52 image styles"],
+            ["Images below the screen load only when needed", "loading=\"lazy\" on the image displays"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Image Widget Crop", href: "https://www.drupal.org/project/image_widget_crop" },
+        { name: "Crop API", href: "https://www.drupal.org/project/crop" },
     ]}
+    core={["Image", "Responsive Image", "Breakpoint", "Media"]}
 />
 
-## Drupal Technical Details
-
-### Image Styles
-
-Created several image styles of different sizes with the same aspect ratio.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Configuration - Image Styles",
-            title: "Configuration - Image Styles",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-### Responsive Image Styles
-
-Created responsive image styles in which image styles are used; the usage differs in Art Direction and Resolution Switching.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Configuration - Responsive Image Styles",
-            title: "Configuration - Responsive Image Styles",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-        {
-            label: "Configuration - Art Direction",
-            title: "Configuration - Art Direction",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-        {
-            label: "Configuration - Resolution Switching",
-            title: "Configuration - Resolution Switching",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-### Media configuration
-
-#### Media Types
-
-Media entities have types. A custom media type called Image Widget Crops is defined with an image widget that supports crops.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Configuration - Media Type",
-            title: "Configuration - Media Type",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-#### Media View Modes
-
-Media also has view modes similar to content types. View modes are configured for the media type and responsive image styles are assigned to them.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Configuration",
-            title: "Configuration",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
-
-#### Usage in Content View Modes
-
-In the content (or group) type view mode, the media field uses the Rendered entity formatter and the configured media view mode, which applies the responsive image style.
-
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Configuration",
-            title: "Configuration",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
+</DetailsItem>

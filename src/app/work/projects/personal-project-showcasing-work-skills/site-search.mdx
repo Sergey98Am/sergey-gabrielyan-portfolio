@@ -1,0 +1,113 @@
+One search box finds everything on the site. Results are grouped by type, can be narrowed to one faculty or department, and include publications and words inside files.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Search for “history”", href: "https://live-serggab-university.pantheonsite.io/search?keys=history", note: "Results grouped by type, with filters" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Grouped by type
+
+Instead of one long mixed list, each type of content gets its own section, so people see at once where the matches are.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Programs first, then degrees, faculties, departments, people, news, events and the rest", "Fixed section order"],
+            ["Each section shows its first matches, with “See all”", "The sections share one page of 24 rows"],
+            ["Picking a type shows only that type, page by page", "Facet: Type"],
+            ["The searched words are marked in the results", "Search API highlighting"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Narrow it to a faculty or department
+
+Every result knows which faculty and department it belongs to, even when it is linked to them only through a program or a group.
+
+<DetailsBlock>
+    <Relation from="Program" fromType="group" label="belongs to" to="Department → Faculty" toType="units" />
+    <Explained
+        rows={[
+            ["A department’s results also count for its faculty", "Custom processor follows unit references up to the faculty"],
+            ["The filter shows how many results each unit has", "Facet with translated unit names"],
+            ["When a program moves to another department, its results move too", "Custom tracker reindexes what inherited the old unit"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Finds text in components and files
+
+Search reads more than titles and body text.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Text inside a page’s components, nested ones included", "Custom processor: Paragraph text"],
+            ["Text of shared library components, on every page that shows them", "Library items followed, pages reindexed when they change"],
+            ["Words inside PDF, Word and other files", "Search API Attachments with Apache Tika"],
+            ["Ignores capitals and finds other forms of a word", "Ignore case, Stemmer, Transliteration"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Publications without waiting
+
+Publications come from an outside system. The search page never waits for it.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Publications get their own section in the results", "Registered external source"],
+            ["The page loads first, then a script fills in that section", "Placeholder + JSON endpoint"],
+            ["Their counts are added to the faculty and department filter", "The same endpoint returns counts per unit"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Search API Attachments", href: "https://www.drupal.org/project/search_api_attachments" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    custom={[
+        { name: "SergGab Search", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_search" },
+        { name: "SergGab External Data", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_external_data" },
+    ]}
+    core={["Views"]}
+/>
+
+</DetailsItem>

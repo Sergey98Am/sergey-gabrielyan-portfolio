@@ -1,0 +1,95 @@
+Videos are YouTube links with a date and categories, listed for the whole site and for each unit, and the site fills in each video's length by itself.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Videos", href: "https://live-serggab-university.pantheonsite.io/videos", note: "The list, with search and filters" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Lengths filled in automatically
+
+Editors only paste a YouTube link. The site finds out how long the video is and shows it on the card.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["When a video is added, the site reads its length from YouTube", "Media presave hook"],
+            ["Pasting a new link reads the new length", "Compares the link with the saved one"],
+            ["If YouTube doesn’t answer, the site tries again later, ten videos at a time", "hook_cron()"],
+            ["These background updates don’t add a revision", "Saved as syncing, no new revision"],
+            ["The length reads like 12:48 or 1:05:30", "Custom field formatter: Duration"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### What a video holds
+
+A video page has the video, a date, categories and an optional description.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The YouTube video, kept in the media library", "Media type: Remote video (oEmbed)"],
+            ["One or more categories", "Taxonomy: Video categories, required"],
+            ["The date of the video", "Field: Date, required"],
+            ["Unit videos reach the main list only after approval", "Show sitewide + Sitewide Approval"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists
+
+The same videos fill a sitewide list and a list for each unit.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/videos"]}
+        rows={[
+            ["Videos", "Sitewide videos, newest first, 12 per page", "Search, Dates, Category"],
+            ["A unit’s videos", "Only the unit’s own, taken from the page address", "Search, Dates, Category"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+    ]}
+    core={["Media", "Views", "Taxonomy"]}
+/>
+
+</DetailsItem>

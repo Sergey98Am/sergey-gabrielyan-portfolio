@@ -1,0 +1,101 @@
+Each faculty, department and section has its own authors, editors and administrators, who work only on their unit's content. A few central roles look after the whole site.
+
+## How it's built
+
+<DetailsItem>
+
+### Roles inside each unit
+
+A person can be an author in one department and an editor in another. Each role works only inside its unit.
+
+<DetailsBlock>
+    <FactTable
+        head={["Unit role", "What they can do in their unit"]}
+        rows={[
+            ["Author", "Writes content, edits their own, and sends it for review"],
+            ["Editor", "Edits any of the unit’s content, publishes or sends it back, asks for sitewide approval, and edits the unit’s menu"],
+            ["Administrator", "Everything in the unit, including its members"],
+        ]}
+    />
+    <Parts
+        nodes={[{ name: "Faculty", type: "group" }, { name: "Department", type: "group" }, { name: "Site Section", type: "group" }]}
+        rows={[
+            ["Same three roles", ["Author", "Editor", "Administrator"]],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Central roles
+
+Some content belongs to no unit, and sitewide content needs a central check.
+
+<DetailsBlock>
+    <FactTable
+        head={["Site role", "What they do"]}
+        rows={[
+            ["Author", "Writes content that belongs to no unit"],
+            ["Editor", "Publishes content outside units and approves content for the whole site"],
+            ["Site Administrator", "Looks after settings, users and archived content"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Roles that follow the unit
+
+Nobody has to be added in several places. Joining a unit is enough.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["A unit’s staff get the same role in its programs and conferences", "Custom group permission calculator"],
+            ["Joining a unit opens the admin area for that person", "Site roles Unit Staff and Section Staff, synced from memberships"],
+            ["Leaving the last unit takes that access away", "Sync on membership insert, update and delete"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Who may move content to the next step
+
+Each step of the workflow is its own permission, given per unit role.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Each step is a group permission, like “Publish” or “Send Back”", "Custom transition permissions for group roles"],
+            ["Editors see only the steps their role allows", "Custom state transition validation"],
+            ["Programs and conferences take these from their unit, so their own permission screens hide them", "Group permissions form alter"],
+            ["Approving for the whole site is never a unit permission", "Only site roles have Approve and Publish Sitewide"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+    ]}
+    custom={[
+        { name: "SergGab Groups", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_groups" },
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Content Moderation", "Workflows", "User"]}
+/>
+
+</DetailsItem>

@@ -1,0 +1,111 @@
+Research publications are read live from the university's research system. The site never stores them, yet visitors search and filter them like any other list.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Publications", href: "https://live-serggab-university.pantheonsite.io/publications", note: "All publications, with filters" },
+            { label: "Publications of Economics", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-social-sciences/department-economics/publications", note: "Only one department's" },
+            { label: "One publication", href: "https://live-serggab-university.pantheonsite.io/publications/PUB-0002", note: "Its own page, read live" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Read live, never stored
+
+Every list asks the research system for the page the visitor is on. Nothing is copied into Drupal, so the site never shows old data.
+
+<DetailsBlock>
+    <Relation from="Publications list" fromType="Views" label="reads live from" to="Research system" toType="API" />
+    <Explained
+        rows={[
+            ["Each page of results comes straight from the API", "Views Remote Data + event subscriber"],
+            ["Answers are kept for 15 minutes, failed requests are never kept", "Custom Views cache plugin"],
+            ["A slow API can’t hold the page for more than 5 seconds", "HTTP timeout"],
+            ["The API address and key stay out of the code", "settings.php: serggab_research_api"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Linked to units by code
+
+The research system doesn't know Drupal's IDs, so faculties and departments are matched by a code both systems use.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Each faculty and department has a code, like DEP-ECON", "Field on the group: Unit code"],
+            ["A unit’s page asks only for its own publications", "Contextual filter from the page address"],
+            ["A unit without a code shows none, instead of everyone’s", "No code, no results"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Works like the site's own lists
+
+Visitors can't tell the publications apart from content stored in Drupal.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Search, years from and to, type and language", "Exposed filters sent to the API"],
+            ["Searched words are marked in the results", "Custom highlighter, same rules as site search"],
+            ["Each publication has its own page; withdrawn ones don’t", "Views display that checks the record’s status"],
+            ["Publications also appear in the site search, after Staff", "Registered as an external source"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Ready for more sources
+
+Publications are the first outside source. Adding another one takes one small class.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["A source is a plugin, found automatically", "PHP attribute #[ExternalSource] + plugin manager"],
+            ["It names its view, cache time and place in site search", "Attribute settings: base_table, lifetime, search_after"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Views Remote Data", href: "https://www.drupal.org/project/views_remote_data" },
+    ]}
+    custom={[
+        { name: "SergGab External Data", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_external_data" },
+    ]}
+    core={["Views"]}
+/>
+
+</DetailsItem>

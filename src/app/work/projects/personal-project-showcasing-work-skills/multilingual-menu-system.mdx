@@ -1,43 +1,110 @@
-## Overview
+English and Armenian have their own menus, so each language can have its own links, order and number of items, and no link has to be translated when there is nothing to translate it to.
 
-Built separate English and Armenian menus for both main and local (page-specific) navigation, allowing full navigation control with different counts and ordering per language and avoiding forced translation when no equivalent exists.
+<DetailsItem line={false}>
 
-<LinkGroup
-    items={[
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Main Menu - English",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Main Menu - Armenian",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Local (page-specific) Menu - English",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Local (page-specific) Menu - Armenian",
-        },
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Faculty of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities", note: "The faculty's English menu" },
+            { label: "The same faculty in Armenian", href: "https://live-serggab-university.pantheonsite.io/hy/faculties/faculty-arts-humanities", note: "Its Armenian menu" },
+            { label: "Home page in Armenian", href: "https://live-serggab-university.pantheonsite.io/hy", note: "The Armenian main menu" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Separate menus, not translated links
+
+Each language has its own copy of every menu.
+
+<DetailsBlock>
+    <FactTable
+        head={["Menu", "English", "Armenian"]}
+        rows={[
+            ["Main menu", "Main – English", "Main – Armenian"],
+            ["Footer", "Footer – English", "Footer – Armenian"],
+            ["A unit’s own menu", "Group menu English", "Group menu Armenian"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["A link can be in one language only", "Two menus instead of translated menu links"],
+            ["Each menu shows only on pages in its language", "Block visibility: Language condition"],
+            ["The Innovation Center theme uses the same menus", "Same blocks placed in both themes"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Every unit gets both menus
+
+Nobody has to remember to make the menus.
+
+<DetailsBlock>
+    <Parts
+        nodes={[{ name: "Faculty", type: "group" }, { name: "Department", type: "group" }, { name: "Program", type: "group" }, { name: "Site Section", type: "group" }, { name: "Conference", type: "group" }]}
+        rows={[
+            ["Menus made with the group", ["Group menu English", "Group menu Armenian"]],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Both menus are made when the group is created", "Group Content Menu: create menu automatically"],
+            ["Each starts with a home link, “Home” or “Գլխավոր”", "Home link created in the menu’s language"],
+            ["The unit’s editors manage its menus", "Group permission: manage menu items"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Each language in its own words
+
+Because the menus are separate, a link can say what reads naturally in each language.
+
+<DetailsBlock>
+    <FactTable
+        head={["English menu", "Armenian menu"]}
+        rows={[
+            ["Home", "Գլխավոր"],
+            ["News", "Նորություններ"],
+            ["Events", "Իրադարձություններ"],
+            ["About", "Ֆակուլտետի մասին (About the faculty)"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["The first links of the Arts & Humanities menus on the live site", "Group menu English and Group menu Armenian"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Group Content Menu", href: "https://www.drupal.org/project/group_content_menu" },
     ]}
+    core={["Language", "Menu UI", "Block"]}
 />
 
-<LightboxCarouselModal
-    items={[
-        {
-            label: "Main Menu",
-            title: "Main Menu",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-        {
-            label: "Local (page-specific) Menu",
-            title: "Local (page-specific) Menu",
-            items: [
-                { slide: <img src="/img1.jpg" /> },
-            ],
-        },
-    ]}
-/>
+</DetailsItem>

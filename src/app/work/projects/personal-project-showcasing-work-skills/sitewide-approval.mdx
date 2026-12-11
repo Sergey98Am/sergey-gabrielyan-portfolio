@@ -1,0 +1,112 @@
+A unit's editor publishes on the unit's own pages. Content for the whole site needs a second approval from a central editor, and the rules are checked on every save, not only in the form.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "News", href: "https://live-serggab-university.pantheonsite.io/news", note: "Only approved sitewide news" },
+            { label: "News of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/news", note: "The faculty's own news, approved inside it" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Two levels of approval
+
+Inside a unit, the unit's editor approves. For the whole site, a central editor approves as well.
+
+<DetailsBlock>
+    <Workflow
+        lanes={[
+            {
+                label: "Inside the unit",
+                nodes: ["Draft", "Needs Review", "Published"],
+                links: [
+                    { action: "Submit for Review", who: "Author" },
+                    { action: "Publish", who: "Unit editor" },
+                ],
+            },
+            {
+                label: "For the whole site",
+                nodes: ["Needs Review", "Needs Sitewide Approval", "Published"],
+                links: [
+                    { action: "Submit for Sitewide Approval", who: "Unit editor" },
+                    { action: "Approve and Publish Sitewide", who: "Central editor" },
+                ],
+            },
+        ]}
+        note="Send Back returns an item to Draft at either step."
+    />
+    <Explained
+        rows={[
+            ["News, events, documents, videos and conferences", "Content types under the sitewide rules"],
+            ["Ticking “Show sitewide” replaces Publish with Submit for Sitewide Approval", "State options filtered in the form"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Rules checked on every save
+
+The form hides the wrong choices, but the rules also run when content is saved in any other way.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Sitewide content can’t skip the central approval", "Rule 1"],
+            ["Content can’t leave the approval queue as published with the box unticked", "Rule 2"],
+            ["Only central editors can take content off the main lists", "Rule 3"],
+            ["While a request waits, the box is locked; Send Back withdraws it", "Flag locked in the queue"],
+        ]}
+        note="All rules run in hook_entity_presave(), so imports and scripts can't skip them either."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### A form that shows only what's allowed
+
+Editors never pick a step that would fail.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The list of next steps changes as soon as the box is ticked, without reloading", "AJAX on the node, group and moderation forms"],
+            ["The box explains where the content will appear", "Help text naming the sitewide page and blocks"],
+            ["Central editors can edit a unit’s sitewide content, but nothing else of the unit", "Custom node and group access"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+    ]}
+    custom={[
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Content Moderation", "Workflows"]}
+/>
+
+</DetailsItem>

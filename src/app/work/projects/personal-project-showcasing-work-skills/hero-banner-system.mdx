@@ -1,87 +1,120 @@
-## Overview
+Each page can open with one banner or a carousel of image and video slides, short or tall, with the text placed where the editor wants it.
 
-Built a flexible hero banner with short and tall variants and configurable text placement (on or below the banner). Key content types use a fixed layout with limited text positioning to ensure consistency.
+<DetailsItem line={false}>
 
-## Usage in pages
+## On the live site
 
-The website includes two types of standard pages: a Basic Page, which is a regular informational page, and a Section Page, which can contain multiple related pages and has its own dedicated menu. Both page types allow customization of short or tall hero banners, with the option to position them inside or below the page header.
+Open the real pages on the live site.
 
-<LinkGroup
-    items={[
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Basic Page - Short",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Basic Page - Tall",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Section Page - Short",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Section Page - Tall",
-        },
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Home page", href: "https://live-serggab-university.pantheonsite.io/", note: "A carousel with image and video slides" },
+            { label: "About", href: "https://live-serggab-university.pantheonsite.io/about", note: "One tall banner" },
+            { label: "Faculty of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities", note: "A carousel on a faculty page" },
+            { label: "Global Forum on AI and Society", href: "https://live-serggab-university.pantheonsite.io/conferences/global-forum-artificial-intelligence-and-society", note: "A banner on a conference page" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### A banner or a carousel
+
+The editor adds one hero to a page: a single banner, or a carousel of slides.
+
+<DetailsBlock>
+    <Explained
+        field="field_hero_banner"
+        introStart="A field on eight page types, "
+        introEnd=" (paragraphs), holds the hero."
+        rows={[
+            ["Either one Banner or one Carousel", "Allowed paragraphs: Banner, Carousel · Cardinality: 1"],
+            ["Each banner or slide is an image or an uploaded video", "Media: Image with crops, Video"],
+            ["A video can play by itself and show a play button", "Fields: Autoplay, Show play button"],
+        ]}
+        note="Pages with a hero: basic pages, news, events, faculties, departments, programs, site sections and conferences."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Options for each banner
+
+The same banner can look very different, so editors don't need a developer for a new look.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Short or tall", "Height: Short, Tall"],
+            ["The text in one of nine places", "Content position: top, middle or bottom × left, center or right"],
+            ["A black or blue shade, so the text stays readable", "Gradient: Black, Blue"],
+            ["A heading from very large to small", "Heading size: Display Large to H3"],
+            ["A button with its own size and style", "Link, Button size, Button variant"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### The page's own image as the hero
+
+News, events, conferences and departments already have an image. One checkbox turns it into the hero, so editors don't upload it twice.
+
+<DetailsBlock>
+    <Explained
+        field="field_image_as_hero_banner"
+        introStart="A checkbox, "
+        introEnd=", shows the page's image as its hero."
+        rows={[
+            ["The height is asked only when the box is ticked, without reloading the form", "AJAX in the page form"],
+            ["A real banner always wins over the image", "The checkbox is ignored when a banner exists"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### One block for every page
+
+A single block shows the hero of whatever page is open, so no page needs its own hero block.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["One block in the Hero region finds the page being viewed", "Custom block plugin: Hero Banner"],
+            ["It shows the page in a “hero banner” view mode", "A view mode on every page type that has a hero"],
+            ["Pages without a hero show nothing", "Empty render, with the page’s cache tags kept"],
+            ["Short and tall images have their own sizes for each screen", "Responsive image styles: Hero image short, Hero image tall"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Paragraphs", href: "https://www.drupal.org/project/paragraphs" },
+        { name: "Image Widget Crop", href: "https://www.drupal.org/project/image_widget_crop" },
     ]}
+    custom={[
+        { name: "SergGab Hero Banner", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_hero_banner" },
+    ]}
+    core={["Media", "Responsive Image"]}
 />
 
-## Usage in dedicated pages
-
-Used in Faculty, Department, Program, News, and Events pages. These pages only allow positioning content inside or below the banner, without the ability to customize the banner to short or tall sizes, to maintain consistent height.
-
-<LinkGroup
-    items={[
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Faculty Page",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Department Page",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Program Page",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "News Page",
-        },
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Events Page",
-        },
-    ]}
-/>
-
-## Drupal Technical Details
-
-### Custom Module(s)
-
-Created a custom module called hero_banner. It renders the hero_banner view mode (a view mode created for all group and content types) and the content block for the view page in a custom block.
-
-<LinkGroup
-    items={[
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Module Code",
-        },
-    ]}
-    gap="12"
-    wrap
-/>
-
-### Media
-
-Used Short and Tall Responsive Image Styles with Art Direction
-
-<LinkGroup
-    items={[
-        {
-            href: "http://localhost:3000/work/personal-project-showcasing-work-skills/multilingual-menu-system",
-            label: "Responsive Image Styles - Details",
-        },
-    ]}
-/>
+</DetailsItem>

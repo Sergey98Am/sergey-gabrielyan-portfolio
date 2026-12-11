@@ -1,0 +1,105 @@
+Regulations, forms and reports are published as documents, and visitors read PDF, Word and Excel files right on the page, without downloading them.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Documents", href: "https://live-serggab-university.pantheonsite.io/documents", note: "The list, with search and filters" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Read the file on the page
+
+Each document page shows its file in a viewer that fits the file type. Other files get a text version or a download button.
+
+<DetailsBlock>
+    <FactTable
+        head={["File", "What the visitor sees", "Built with"]}
+        rows={[
+            ["PDF", "Every page, with zoom and a page counter", "PDF.js, pages drawn as they scroll into view"],
+            ["Word (.docx)", "The pages as in Word, scaled to fit the screen", "docx-preview"],
+            ["Excel, ODS, CSV", "The sheets as tables, up to 1,000 rows each", "SheetJS"],
+            ["Other types", "A text version of the file, or a download button", "Text taken from the file by Apache Tika"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Each preview’s script loads only when a page needs it", "Dynamic import()"],
+            ["A colored badge shows the file type in lists", "Single Directory Component: file-badge"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### What a document holds
+
+A document is a page with a file and a few facts that help people find it.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The file itself, kept in the media library", "Media type: Document, 21 file types allowed"],
+            ["Its type, picked from a list", "Taxonomy: Document types, required"],
+            ["The date it was issued, and an optional number", "Fields: Date (required), Number"],
+            ["The faculties and departments it belongs to, shown as links", "Group relationships"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists, searchable inside the files
+
+Documents are listed for the whole site and for each unit, and search looks inside the files too.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/documents"]}
+        rows={[
+            ["Documents", "Sitewide documents, newest first, 12 per page", "Search, Dates, Type"],
+            ["A unit’s documents", "Only the unit’s own, taken from the page address", "Search, Dates, Type"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Searching finds words inside PDF, Word and other files", "Search API Attachments with Apache Tika"],
+            ["Unit documents reach the main list only after approval", "Show sitewide + Sitewide Approval"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Search API Attachments", href: "https://www.drupal.org/project/search_api_attachments" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    core={["Media", "Media Library", "Views", "Taxonomy"]}
+/>
+
+</DetailsItem>

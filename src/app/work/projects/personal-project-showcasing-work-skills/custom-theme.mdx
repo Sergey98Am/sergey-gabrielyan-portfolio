@@ -1,0 +1,118 @@
+The site's look comes from one custom theme made of small, self-contained components. A second theme for the Innovation Center changes only what is different.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Home page", href: "https://live-serggab-university.pantheonsite.io/", note: "The main theme" },
+            { label: "Innovation Center", href: "https://live-serggab-university.pantheonsite.io/innovation-center", note: "The section sub-theme" },
+            { label: "News", href: "https://live-serggab-university.pantheonsite.io/news", note: "Filter bar, date picker and cards" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Built from small components
+
+Each piece of the page keeps its markup, settings, styles and script in one folder, so it can be used anywhere and changed in one place.
+
+<DetailsBlock>
+    <Parts
+        nodes={[{ name: "SergGab University - Main", type: "theme" }]}
+        rows={[
+            ["Page parts", ["Accordion", "Tabs", "Cards", "Carousel", "Counter", "Testimonial", "Hero media"]],
+            ["Navigation and overlays", ["Menus", "Breadcrumb", "Slide-over", "Modal", "Popover"]],
+            ["Forms and filters", ["Filter bar", "Date picker", "Dropdown", "Select", "Checkbox", "Input"]],
+            ["Files", ["PDF viewer", "File preview", "File badge"]],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["45 components, plus 27 icon components", "Single Directory Components (SDC)"],
+            ["Each one lists the settings and content it accepts", "Props and slots in *.component.yml"],
+            ["Generated from Drupal’s own starting theme, not a contrib base theme", "Starterkit, Drupal 11"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Tailwind with the site's own colors
+
+Colors and sizes are set once and used everywhere, including in the text editor.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Brand colors are CSS variables in one file", "tokens.css, mapped onto Tailwind’s @theme"],
+            ["Only the classes in use end up in the file", "Tailwind CSS 4 with PostCSS"],
+            ["The editor shows text the way the site does", "Theme CSS loaded into CKEditor 5"],
+            ["One build makes the CSS and JS, minified", "webpack"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Small scripts, loaded only where needed
+
+Interactive parts need very little JavaScript, and heavy viewers load only on pages that use them.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Accordions, dropdowns, the date picker and the filter bar", "Alpine.js components and plugins (collapse, focus)"],
+            ["Counters that count up when they come into view", "Alpine count-up plugin"],
+            ["Carousels", "Swiper, in its own bundle"],
+            ["PDF, Word and Excel viewers", "Separate bundles, loaded on demand"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### A sub-theme for a section
+
+The Innovation Center has its own look without copying the main theme.
+
+<DetailsBlock>
+    <Relation from="SergGab University - Innovation Center" fromType="sub-theme" label="extends" to="SergGab University - Main" toType="theme" />
+    <Explained
+        rows={[
+            ["Its own colors, by changing the same CSS variables", "Overridden tokens"],
+            ["Only the templates and one component that differ", "Twig extends, counter SDC override"],
+            ["It is switched on for the section’s pages only", "Theme Switcher rule"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Theme Switcher", href: "https://www.drupal.org/project/theme_switcher" },
+    ]}
+    core={["Single Directory Components", "CKEditor 5"]}
+/>
+
+</DetailsItem>

@@ -1,0 +1,97 @@
+A Site Section is a standalone area of the site, like the Innovation Center, with its own pages, staff, menu and look.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Innovation Center", href: "https://live-serggab-university.pantheonsite.io/innovation-center", note: "A section in its own theme" },
+            { label: "Innovation Center in Armenian", href: "https://live-serggab-university.pantheonsite.io/hy/innovation-center", note: "The same section, its Armenian version" },
+            { label: "SergGab University", href: "https://live-serggab-university.pantheonsite.io/", note: "The main theme, to compare" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### A section works like a small site
+
+A section is built the same way as a faculty or a department, so it has the same tools: its own content, staff, approval and menu.
+
+<DetailsBlock>
+    <Parts
+        nodes={[{ name: "Site Section", type: "group" }]}
+        rows={[
+            ["Its own content", ["Documents", "Events", "News", "Pages", "People", "Videos"]],
+            ["Its own roles", ["Author", "Editor", "Administrator"]],
+            ["Its own menu", ["English", "Armenian"]],
+            ["Its own look", ["Section theme"]],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Its own theme
+
+Every page of the section opens in the section's theme, including news, events and pages that live at other addresses.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The site picks the theme by the section a page belongs to, not by its address", "Theme Switcher rule with a custom Site Section condition"],
+            ["The condition finds the section from the page itself, or from the group of the content shown", "Route parameter: group, or the node’s group relationship"],
+            ["Turning on another section only needs a new rule with its path", "Rule setting: path /innovation-center"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Only the differences
+
+The section theme builds on the main theme. It changes only what looks different, so fixes to the main theme reach the section too.
+
+<DetailsBlock>
+    <Relation from="Innovation Center" fromType="sub-theme" label="builds on" to="SergGab University" toType="main theme" />
+    <Explained
+        rows={[
+            ["Its own colors and fonts", "CSS variables: --primary-*, --accent*, --font-*"],
+            ["Templates reuse the main ones and change one part", "Twig: {% extends %} and one overridden block"],
+            ["Its own version of one component", "Single Directory Component: counter"],
+            ["The logo shows the section’s name", "Branding block with the section title"],
+        ]}
+        note="The main theme's Tailwind build also scans the section theme, so the section's classes are built in one place."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Group Content Menu", href: "https://www.drupal.org/project/group_content_menu" },
+        { name: "Theme Switcher", href: "https://www.drupal.org/project/theme_switcher" },
+    ]}
+    custom={[
+        { name: "SergGab Groups", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_groups" },
+    ]}
+/>
+
+</DetailsItem>

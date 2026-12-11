@@ -1,0 +1,98 @@
+A push to the master branch on GitLab deploys the site to Pantheon and then brings the database and settings up to date, with no manual steps.
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Live site", href: "https://live-serggab-university.pantheonsite.io/", note: "Hosted on Pantheon" },
+            { label: "Source code", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/", note: "The GitLab project with the pipeline" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Two stages
+
+The pipeline sends the code, waits for Pantheon, then updates the site.
+
+<DetailsBlock>
+    <Workflow
+        lanes={[
+            {
+                label: "GitLab CI",
+                nodes: ["Push to master", "Code on Pantheon", "Site updated"],
+                links: [
+                    { action: "Deploy", who: "git push to Pantheon" },
+                    { action: "After deploy", who: "Drush over Terminus" },
+                ],
+            },
+        ]}
+        note="The pipeline runs only for the master branch and deploys to Pantheon's Dev environment."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Sending the code
+
+Only the project's own code is in Git. Drupal core and modules are installed on Pantheon.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The pipeline pushes master to Pantheon’s Git", "SSH key and Pantheon Git URL in CI variables"],
+            ["Pantheon installs Drupal core and the modules", "Integrated Composer (build step)"],
+            ["The built theme files are part of the code", "Theme dist folder committed"],
+            ["The job runs in a ready-made image with the tools", "Custom Docker image in the GitLab registry"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Updating the site
+
+When the code has arrived, the site is updated in the standard Drupal order.
+
+<DetailsBlock>
+    <FactTable
+        head={["Step", "Command"]}
+        rows={[
+            ["Wait until Pantheon has synced the code", "A script that checks Pantheon’s workflows every 10 seconds, up to 15 minutes"],
+            ["Run database updates", "drush updb"],
+            ["Import the settings", "drush cim"],
+            ["Run one-time deploy tasks", "drush deploy:hook"],
+            ["Clear the cache", "terminus env:clear-cache"],
+        ]}
+    />
+    <Explained
+        rows={[
+            ["Commands run on Pantheon from the pipeline", "Terminus with a machine token"],
+            ["Only this pipeline’s sync counts, not an older one", "Workflows started after the pipeline was created"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Tools
+
+<Chips items={["GitLab CI/CD", "Pantheon", "Terminus", "Drush", "Composer"]} />
+
+</DetailsItem>
