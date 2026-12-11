@@ -8,14 +8,16 @@ import styles from "./Details.module.scss";
 type RelationProps = {
   from: string;
   fromType?: string;
-  field: string;
+  field?: string;
+  // Plain words on the arrow, e.g. "belongs to", shown instead of the field name.
+  label?: string;
   note?: string;
   to: string;
   toType?: string;
 };
 
 // Two boxes joined by an arrow: "Department → Faculty".
-export function Relation({ from, fromType, field, note, to, toType }: RelationProps) {
+export function Relation({ from, fromType, field, label, note, to, toType }: RelationProps) {
   return (
     <div className={styles.relation}>
       <div className={styles.node}>
@@ -23,7 +25,7 @@ export function Relation({ from, fromType, field, note, to, toType }: RelationPr
         {fromType && <small>{fromType}</small>}
       </div>
       <div className={styles.link}>
-        <span>{field}</span>
+        <span className={label ? styles.linkLabel : undefined}>{label ?? field}</span>
         <i aria-hidden="true" />
         {note && <small>{note}</small>}
       </div>
@@ -36,18 +38,25 @@ export function Relation({ from, fromType, field, note, to, toType }: RelationPr
 }
 
 type PartsProps = {
-  name: string;
+  name?: string;
   type?: string;
+  // Several boxes that share the same rows, e.g. Faculty and Department.
+  nodes?: { name: string; type?: string }[];
   rows: [string, string[]][];
 };
 
 // One box with what belongs to it: its own content, roles, menu…
-export function Parts({ name, type, rows }: PartsProps) {
+export function Parts({ name, type, nodes, rows }: PartsProps) {
+  const boxes = nodes ?? (name ? [{ name, type }] : []);
   return (
     <div className={styles.parts}>
-      <div className={styles.node}>
-        <b>{name}</b>
-        {type && <small>{type}</small>}
+      <div className={styles.nodes}>
+        {boxes.map((box) => (
+          <div key={box.name} className={styles.node}>
+            <b>{box.name}</b>
+            {box.type && <small>{box.type}</small>}
+          </div>
+        ))}
       </div>
       {rows.map(([label, items]) => (
         <div key={label} className={styles.partsRow}>
@@ -59,6 +68,40 @@ export function Parts({ name, type, rows }: PartsProps) {
           </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+type WorkflowLane = {
+  label: string;
+  nodes: string[];
+  links: { action: string; who?: string }[];
+};
+
+// Approval steps: states joined by arrows, each arrow with its action and who does it.
+export function Workflow({ lanes, note }: { lanes: WorkflowLane[]; note?: string }) {
+  return (
+    <div className={styles.workflow}>
+      {lanes.map((lane) => (
+        <div key={lane.label} className={styles.lane}>
+          <small className={styles.laneLabel}>{lane.label}</small>
+          <ol className={styles.steps}>
+            {lane.nodes.map((node, i) => (
+              <li key={node} className={styles.stepItem}>
+                <span className={styles.state}>{node}</span>
+                {lane.links[i] && (
+                  <span className={styles.move}>
+                    <span className={styles.action}>{lane.links[i].action}</span>
+                    <i aria-hidden="true" />
+                    {lane.links[i].who && <small>{lane.links[i].who}</small>}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      {note && <p className={styles.workflowNote}>{note}</p>}
     </div>
   );
 }
@@ -77,8 +120,56 @@ export function FactCard({ rows }: { rows: [string, string][] }) {
   );
 }
 
+// Settings explained in plain words: the sentence first, the Drupal setting under it.
+// `introStart`, `field` and `introEnd` add a sentence above the list, with the field name in code font.
+export function Explained({
+  rows,
+  field,
+  introStart,
+  introEnd,
+  note,
+}: {
+  rows: [string, string][];
+  field?: string;
+  introStart?: string;
+  introEnd?: string;
+  // A small gray note under the list.
+  note?: string;
+}) {
+  const list = (
+    <ul className={styles.explained}>
+      {rows.map(([plain, setting]) => (
+        <li key={setting}>
+          <span aria-hidden="true">✓</span>
+          <div>
+            <p>{plain}</p>
+            <code>{setting}</code>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+  if (!field && !note) return list;
+  return (
+    <div className={styles.explainedWrap}>
+      {field && (
+        <p className={styles.explainedIntro}>
+          {introStart}
+          <code>{field}</code>
+          {introEnd}
+        </p>
+      )}
+      {list}
+      {note && <p className={styles.workflowNote}>{note}</p>}
+    </div>
+  );
+}
+
 // A small table; the first cell of each row is its heading.
-export function FactTable({ head, rows }: { head: string[]; rows: string[][] }) {
+// On phones each row becomes a card: its heading in a shaded strip,
+// then every cell with its column name above it (from data-label).
+// `links` (one per row, optional) turns the row heading into a link to that page.
+export function FactTable({ head, rows, links }: { head: string[]; rows: string[][]; links?: (string | undefined)[] }) {
   return (
     <div className={styles.table}>
       <table>
@@ -92,15 +183,23 @@ export function FactTable({ head, rows }: { head: string[]; rows: string[][] }) 
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {rows.map((row, r) => (
             <tr key={row[0]}>
               {row.map((cell, i) =>
                 i === 0 ? (
                   <th key={i} scope="row">
-                    {cell}
+                    {links?.[r] ? (
+                      <a href={links[r]} target="_blank" rel="noopener noreferrer">
+                        {cell} ↗
+                      </a>
+                    ) : (
+                      cell
+                    )}
                   </th>
                 ) : (
-                  <td key={i}>{cell}</td>
+                  <td key={i} data-label={head[i]}>
+                    {cell}
+                  </td>
                 ),
               )}
             </tr>
@@ -108,6 +207,24 @@ export function FactTable({ head, rows }: { head: string[]; rows: string[][] }) 
         </tbody>
       </table>
     </div>
+  );
+}
+
+type LiveLink = { label: string; href: string; note: string };
+
+// Links to real pages on the live site, each in a small box with a short note.
+export function LiveLinks({ items }: { items: LiveLink[] }) {
+  return (
+    <ul className={styles.liveLinks}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <a href={item.href} target="_blank" rel="noopener noreferrer">
+            <span className={styles.liveLabel}>{item.label} ↗</span>
+            <span className={styles.liveNote}>{item.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -120,7 +237,42 @@ export function YamlLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-// A row of small rounded labels, e.g. the modules used.
+type ModuleItem = { name: string; href?: string };
+
+// The modules a page uses, one row per kind. Contributed and custom modules link to their code.
+export function Modules({ contrib, custom, core }: { contrib?: ModuleItem[]; custom?: ModuleItem[]; core?: string[] }) {
+  const rows: [string, ModuleItem[]][] = [
+    ["Contributed", contrib ?? []],
+    ["Custom", custom ?? []],
+    ["Drupal core", (core ?? []).map((name) => ({ name }))],
+  ];
+  return (
+    <div className={styles.modules}>
+      {rows
+        .filter(([, items]) => items.length > 0)
+        .map(([label, items]) => (
+          <div key={label} className={styles.partsRow}>
+            <small>{label}</small>
+            <ul>
+              {items.map((item) => (
+                <li key={item.name} className={item.href ? styles.linkChip : undefined}>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.name} ↗
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+    </div>
+  );
+}
+
+// A row of small rounded labels.
 export function Chips({ items }: { items: string[] }) {
   return (
     <ul className={styles.chips}>
@@ -129,6 +281,13 @@ export function Chips({ items }: { items: string[] }) {
       ))}
     </ul>
   );
+}
+
+// One item: its heading, its description and its block.
+// The description sits close to the heading, and the block a bit further down.
+// `line` adds a thin line above it (the items of "How it's built").
+export function DetailsItem({ children, line = true }: { children: ReactNode; line?: boolean }) {
+  return <div className={`${styles.item} ${line ? styles.itemLine : ""}`}>{children}</div>;
 }
 
 // Groups the diagram, the YAML link and the buttons of one item, with even spacing.

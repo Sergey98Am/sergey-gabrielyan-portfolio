@@ -16,6 +16,8 @@ export type DetailsSlide = {
   alt?: string;
   // What the screenshot should show, for the placeholder.
   shot?: string;
+  // The page on the live site, opened from the caption.
+  href?: string;
 };
 
 type DetailsModalProps = {
@@ -194,9 +196,14 @@ export function DetailsModal({ label, title, slides }: DetailsModalProps) {
               ))}
             </div>
 
-            <p className={styles.caption} aria-live="polite">
-              {slides[index]?.caption}
-            </p>
+            <div className={styles.captionRow} aria-live="polite">
+              <p className={styles.caption}>{slides[index]?.caption}</p>
+              {slides[index]?.href && (
+                <a className={styles.pageLink} href={slides[index].href} target="_blank" rel="noopener noreferrer">
+                  Open this page ↗
+                </a>
+              )}
+            </div>
 
             {count > 1 && (
               <div className={styles.nav}>

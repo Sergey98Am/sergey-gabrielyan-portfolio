@@ -59,3 +59,14 @@
 .theme-switching *::after {
   transition: none !important;
 }
+
+/* Baby blue accent (links, arrows, active marks) instead of the Once UI cyan tone. */
+:root[data-theme="dark"] {
+  --brand-on-background-medium: #a8cbef;
+  --brand-on-background-weak: #a8cbef;
+}
+
+:root[data-theme="light"] {
+  --brand-on-background-medium: #4071aa;
+  --brand-on-background-weak: #4071aa;
+}

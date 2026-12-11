@@ -1,103 +1,152 @@
-Every department belongs to one faculty, and every faculty and department has its own pages and menu.
+One faculty has many departments, and every faculty and department has its own pages, menu and staff.
 
-<LinkGroup
-    showLabel={false}
-    items={[
-        { href: "https://live-serggab-university.pantheonsite.io/faculties-and-departments", label: "Live page" },
-        { href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/field.field.group.department.field_department_faculty.yml", label: "Field YAML" },
-    ]}
-/>
+<DetailsItem line={false}>
 
 ## On the live site
 
-A department page, the departments of one faculty, and the full list.
+Open the real pages on the live site.
 
 <DetailsBlock>
-    <DetailsModal
-        label="Live site"
-        title="On the live site"
-        slides={[
-            {
-                kind: "live",
-                caption: "Department of History, with its own menu",
-                shot: "Department of History page: hero and its own menu (/faculties/faculty-arts-humanities/department-history)",
-            },
-            {
-                kind: "live",
-                caption: "Departments of the Faculty of Arts & Humanities, as cards",
-                shot: "Departments of the Faculty of Arts & Humanities, card grid (/faculties/faculty-arts-humanities/departments)",
-            },
-            {
-                kind: "live",
-                caption: "All faculties with their departments",
-                shot: "Faculties and Departments: all faculties with their departments (/faculties-and-departments)",
-            },
+    <LiveLinks
+        items={[
+            { label: "Faculties and Departments", href: "https://live-serggab-university.pantheonsite.io/faculties-and-departments", note: "Every faculty with its departments" },
+            { label: "Faculty of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities", note: "One faculty, with its own menu" },
+            { label: "Departments of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/departments", note: "Its departments as cards" },
+            { label: "Department of History", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/department-history", note: "One department, with its own menu" },
         ]}
     />
 </DetailsBlock>
+
+</DetailsItem>
 
 ## How it's built
 
-### One faculty per department
+<DetailsItem>
 
-The Department group has a reference field to Faculty: one value, required, faculties only.
+### Linking departments to faculties
+
+Every department belongs to exactly one faculty, chosen when the department is created.
 
 <DetailsBlock>
-    <Relation from="Department" fromType="group" field="field_department_faculty" note="many → 1 · required" to="Faculty" toType="group" />
-    <FactCard
+    <Relation from="Department" fromType="group" label="belongs to" to="Faculty" toType="group" />
+    <Explained
+        field="field_department_ref_faculty"
+        introStart="A field on the department, "
+        introEnd=" (an entity reference), links it to its faculty."
         rows={[
-            ["Field", "Faculty (field_department_faculty)"],
-            ["Points to", "Faculty groups only"],
-            ["Values", "1"],
-            ["Required", "Yes"],
-        ]}
-    />
-    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/field.field.group.department.field_department_faculty.yml">Field YAML</YamlLink>
-    <DetailsModal
-        label="What the editor sees"
-        title="What the editor sees"
-        slides={[
-            {
-                kind: "admin",
-                caption: "The editor picks one faculty",
-                shot: "Add Department form: the Faculty field with one faculty picked",
-            },
+            ["Only a faculty can be picked, not a department or a page", "Target: Faculty groups only"],
+            ["A department can’t be in two faculties", "Cardinality: 1"],
+            ["A department can’t be saved without a faculty", "Required: Yes"],
         ]}
     />
 </DetailsBlock>
 
+</DetailsItem>
+
+<DetailsItem>
+
 ### Two lists from one field
 
-Faculties and Departments joins each department to its faculty. Departments takes the faculty from the page address.
+Two pages use the same field. The full list groups every department under its faculty. A faculty's departments page shows only its own departments, taken from the page address.
 
 <DetailsBlock>
     <FactTable
         head={["List", "How it finds the items", "Shows"]}
+        links={["https://live-serggab-university.pantheonsite.io/faculties-and-departments", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/departments"]}
         rows={[
-            ["Faculties and Departments", "Relationship: each department → its faculty", "Names, grouped by faculty"],
-            ["Departments of a faculty", "Contextual filter: the faculty from the page address", "Cards, 12 per page"],
+            ["Faculties and Departments", "Looks up each department's faculty (Views relationship)", "Names, grouped by faculty"],
+            ["Departments of a faculty", "Takes the faculty from the page address (contextual filter)", "Cards, 12 per page"],
         ]}
     />
-    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/views.view.faculties_and_departments.yml">Faculties and Departments View YAML</YamlLink>
-    <YamlLink href="https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/blob/master/config/views.view.departments.yml">Departments View YAML</YamlLink>
 </DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
 
 ### Each unit works like a small site
 
-The Group module gives every faculty and department its own content, menu and roles.
+Every faculty and department works like a small site, with its own content, staff, approval and menu.
 
 <DetailsBlock>
     <Parts
-        name="Department"
-        type="group"
+        nodes={[{ name: "Faculty", type: "group" }, { name: "Department", type: "group" }]}
         rows={[
             ["Its own content", ["Documents", "Events", "News", "Pages", "People", "Videos"]],
             ["Its own roles", ["Author", "Editor", "Administrator"]],
+            ["Its own approval", ["Author submits", "Unit editor publishes", "Sitewide needs a second check"]],
             ["Its own menu", ["English", "Armenian"]],
         ]}
     />
 </DetailsBlock>
 
+</DetailsItem>
+
+<DetailsItem>
+
+### Approval before publishing
+
+Nothing goes live without a check. A unit's editor approves the unit's own content. Content for the whole site needs a second approval from a central editor.
+
+<DetailsBlock>
+    <Workflow
+        lanes={[
+            {
+                label: "Inside the unit",
+                nodes: ["Draft", "Needs Review", "Published"],
+                links: [
+                    { action: "Submit for Review", who: "Author" },
+                    { action: "Publish", who: "Unit editor" },
+                ],
+            },
+            {
+                label: "For the whole site",
+                nodes: ["Needs Review", "Needs Sitewide Approval", "Published"],
+                links: [
+                    { action: "Submit for Sitewide Approval", who: "Unit editor" },
+                    { action: "Approve and Publish Sitewide", who: "Central editor" },
+                ],
+            },
+        ]}
+        note="Send Back returns an item to Draft at either step."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Emails at each step
+
+When content moves to the next step, the right people get an email.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The unit’s editors are asked to review it", "When: Submit for Review"],
+            ["Central editors are asked to approve it for the whole site", "When: Submit for Sitewide Approval"],
+            ["The author hears it was published", "When: Publish · Approve and Publish Sitewide"],
+            ["The author hears it was sent back, so they can fix it", "When: Send Back"],
+        ]}
+        note="Editors and administrators choose which of these emails they get, in their account settings."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
 ## Modules
 
-<Chips items={["Group", "Group Content Menu", "Views"]} />
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Group Content Menu", href: "https://www.drupal.org/project/group_content_menu" },
+    ]}
+    custom={[
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Views", "Content Moderation", "Workflows"]}
+/>
+
+</DetailsItem>
