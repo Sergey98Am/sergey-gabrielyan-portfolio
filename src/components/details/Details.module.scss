@@ -1014,3 +1014,331 @@
         border-color: #eaf0f6;
     }
 }
+
+// ---------- Shapes: image shapes drawn to scale ----------
+
+.shapesWrap {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+}
+
+.shapes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        display: grid;
+        gap: 2px;
+        justify-items: start;
+    }
+
+    b {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--neutral-on-background-strong);
+    }
+
+    small {
+        font-family: var(--font-code);
+        font-size: 12px;
+        color: var(--neutral-on-background-weak);
+    }
+}
+
+.shape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--shape-h);
+    border: 1.5px solid color-mix(in srgb, var(--brand-on-background-medium) 70%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--brand-on-background-medium) 14%, transparent);
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: var(--brand-on-background-medium);
+}
+
+// ---------- Matrix: rows against columns, with checks ----------
+
+.matrixWrap {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+}
+
+.matrix th.matrixCol,
+.matrix td.matrixCell {
+    text-align: center;
+}
+
+.check {
+    font-weight: 700;
+    color: var(--brand-on-background-medium);
+}
+
+.no {
+    color: var(--neutral-on-background-weak);
+    opacity: 0.5;
+}
+
+.cellText {
+    font-size: 12.5px;
+}
+
+.matrixCards {
+    display: none;
+}
+
+@include s {
+    .matrix:not(.matrixSmall) {
+        display: none;
+    }
+
+    // A small matrix stays a table on phones (undoes the card layout of .table).
+    .matrixSmall {
+        table {
+            display: table;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tbody {
+            display: table-row-group;
+        }
+
+        tr,
+        tbody tr {
+            display: table-row;
+            padding: 0;
+        }
+
+        th,
+        td,
+        tbody th,
+        tbody td {
+            display: table-cell;
+            width: auto;
+            margin: 0;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--neutral-alpha-medium);
+            background: none;
+            font-size: 14px;
+        }
+
+        thead th {
+            font-size: 12px;
+        }
+
+        tbody tr:last-child > *,
+        tbody tr:last-child > th {
+            border-bottom: 0;
+        }
+
+        td::before {
+            content: none;
+        }
+    }
+
+    .matrixCards {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        > li > b {
+            display: block;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--neutral-alpha-medium);
+            background: var(--neutral-alpha-weak);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--neutral-on-background-strong);
+
+            a {
+                color: var(--brand-on-background-medium);
+                text-decoration: none;
+            }
+        }
+
+        > li > ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0;
+            padding: 10px 12px 12px;
+            list-style: none;
+        }
+
+        > li > ul > li {
+            padding: 2px 10px;
+            border: 1px solid var(--neutral-alpha-medium);
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--neutral-on-background-strong);
+        }
+    }
+}
+
+// ---------- Banner preview: height, text place and shade ----------
+
+.banners {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 20px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        display: grid;
+        flex: 1 1 260px;
+        align-content: start;
+        gap: 2px;
+        max-width: 340px;
+    }
+
+    b {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--neutral-on-background-strong);
+    }
+
+    small {
+        font-family: var(--font-code);
+        font-size: 12px;
+        color: var(--neutral-on-background-weak);
+    }
+}
+
+.banner {
+    --shade: rgba(0, 0, 0, 0.72);
+    position: relative;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    padding: 4px 12px;
+    overflow: hidden;
+    aspect-ratio: 32 / 9;
+    border-radius: 10px;
+    background:
+        radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.35), transparent 38%),
+        linear-gradient(160deg, #a9bbcd 0%, #5f7389 55%, #2e3b4c 100%);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &[data-pos^="bottom"]::before {
+        background: linear-gradient(to top, var(--shade), transparent 80%);
+    }
+
+    &[data-pos^="top"]::before {
+        background: linear-gradient(to bottom, var(--shade), transparent 80%);
+    }
+
+    &[data-pos^="middle"]::before {
+        background: radial-gradient(ellipse at center, var(--shade), transparent 75%);
+    }
+}
+
+.bannerTall {
+    aspect-ratio: 21 / 9;
+}
+
+.shadeBlue {
+    --shade: rgba(16, 52, 110, 0.85);
+}
+
+.place {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:nth-child(3n + 1) {
+        justify-content: flex-start;
+    }
+
+    &:nth-child(3n) {
+        justify-content: flex-end;
+    }
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.bannerText {
+    display: grid;
+    gap: 3px;
+    justify-items: start;
+
+    i {
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    i:first-child {
+        width: 64px;
+        height: 7px;
+        background: #fff;
+    }
+
+    em {
+        display: block;
+        width: 26px;
+        height: 8px;
+        margin-top: 1px;
+        border-radius: 999px;
+        background: #fff;
+    }
+}
+
+.place:nth-child(3n + 2) .bannerText {
+    justify-items: center;
+}
+
+.place:nth-child(3n) .bannerText {
+    justify-items: end;
+}
+
+:global([data-theme="dark"]) .matrixCards > li {
+    background: var(--neutral-background-medium);
+    box-shadow: 0 1.5px 0 rgba(168, 203, 239, 0.6);
+}
+
+:global([data-theme="light"]) {
+    .matrixCards > li {
+        background: #fff;
+        box-shadow: 0 1.5px 0 #b8d7ff;
+    }
+
+    .matrixCards > li > ul > li {
+        border-color: #dfe7f0;
+    }
+}

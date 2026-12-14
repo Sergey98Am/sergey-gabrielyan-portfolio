@@ -50,6 +50,12 @@ The editor adds one hero to a page: a single banner, or a carousel of slides.
 The same banner can look very different, so editors don't need a developer for a new look.
 
 <DetailsBlock>
+    <BannerPreview
+        items={[
+            { label: "Short", height: "short", position: "bottom-left", shade: "black" },
+            { label: "Tall", height: "tall", position: "middle-center", shade: "blue" },
+        ]}
+    />
     <Explained
         rows={[
             ["Short or tall", "Height: Short, Tall"],

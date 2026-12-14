@@ -26,13 +26,22 @@ Open the real pages on the live site. Resize the window to see the images change
 A wide banner would be a thin strip on a phone. So the hero image changes its shape, not only its size, as the screen gets smaller.
 
 <DetailsBlock>
-    <FactTable
-        head={["Screen", "Shape of a short hero image"]}
-        rows={[
-            ["Phone", "Portrait, 4:5"],
-            ["Small tablet, from 640 px", "Square, 1:1"],
-            ["Tablet and laptop, from 768 px", "Ultra-wide, 21:9"],
-            ["Large screen, from 1280 px", "Super-wide, 32:9"],
+    <Shapes
+        label="Short hero"
+        items={[
+            { label: "Phone", ratio: "4:5", note: "under 640 px" },
+            { label: "Small tablet", ratio: "1:1", note: "from 640 px" },
+            { label: "Tablet, laptop", ratio: "21:9", note: "from 768 px" },
+            { label: "Large screen", ratio: "32:9", note: "from 1280 px" },
+        ]}
+    />
+    <Shapes
+        label="Tall hero"
+        items={[
+            { label: "Phone", ratio: "2:3", note: "under 640 px" },
+            { label: "Small tablet", ratio: "4:5", note: "from 640 px" },
+            { label: "Tablet, laptop", ratio: "16:9", note: "from 768 px" },
+            { label: "Large screen", ratio: "21:9", note: "from 1280 px" },
         ]}
     />
     <Explained
@@ -70,10 +79,16 @@ Cards keep their shape on every screen, but a card on a phone is wider than one 
 A crop that works for a wide banner can cut off a face in a square. So editors set the crop for every shape when they upload an image.
 
 <DetailsBlock>
-    <Parts
-        nodes={[{ name: "Image", type: "media" }]}
-        rows={[
-            ["Seven crops", ["32:9", "21:9", "16:9", "3:2", "1:1", "4:5", "2:3"]],
+    <Shapes
+        height={40}
+        items={[
+            { label: "Super-wide", ratio: "32:9" },
+            { label: "Ultra-wide", ratio: "21:9" },
+            { label: "Wide", ratio: "16:9" },
+            { label: "Moderate", ratio: "3:2" },
+            { label: "Square", ratio: "1:1" },
+            { label: "Portrait", ratio: "4:5" },
+            { label: "Tall", ratio: "2:3" },
         ]}
     />
     <Explained
