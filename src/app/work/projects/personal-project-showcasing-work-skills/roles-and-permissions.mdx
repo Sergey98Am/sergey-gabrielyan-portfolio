@@ -9,13 +9,18 @@ Each faculty, department and section has its own authors, editors and administra
 A person can be an author in one department and an editor in another. Each role works only inside its unit.
 
 <DetailsBlock>
-    <FactTable
-        head={["Unit role", "What they can do in their unit"]}
+    <Matrix
+        head={["In their unit", "Author", "Editor", "Administrator"]}
         rows={[
-            ["Author", "Writes content, edits their own, and sends it for review"],
-            ["Editor", "Edits any of the unit’s content, publishes or sends it back, asks for sitewide approval, and edits the unit’s menu"],
-            ["Administrator", "Everything in the unit, including its members"],
+            ["Write content", true, true, true],
+            ["Edit their own content", true, true, true],
+            ["Edit and delete anyone’s content", false, true, true],
+            ["Publish or send back", false, true, true],
+            ["Ask to show it sitewide", false, true, true],
+            ["Edit the unit’s menus", false, true, true],
+            ["Manage the unit’s members", false, false, true],
         ]}
+        note="Authors send their content for review. Approving it for the whole site is only for central editors."
     />
     <Parts
         nodes={[{ name: "Faculty", type: "group" }, { name: "Department", type: "group" }, { name: "Site Section", type: "group" }]}

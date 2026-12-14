@@ -294,3 +294,157 @@ export function DetailsItem({ children, line = true }: { children: ReactNode; li
 export function DetailsBlock({ children }: { children: ReactNode }) {
   return <div className={styles.block}>{children}</div>;
 }
+
+type Shape = { label: string; ratio: string; note?: string };
+
+// Shapes drawn to scale, all the same height, so the change of shape is easy to see.
+// `label` names the row, `height` sets the height of the shapes in px.
+export function Shapes({ items, label, height = 64 }: { items: Shape[]; label?: string; height?: number }) {
+  return (
+    <div className={styles.shapesWrap}>
+      {label && <small className={styles.laneLabel}>{label}</small>}
+      <ul className={styles.shapes} style={{ ["--shape-h" as string]: `${height}px` }}>
+        {items.map((item) => {
+          const [w, h] = item.ratio.split(":").map(Number);
+          return (
+            <li key={item.label}>
+              <span className={styles.shape} style={{ aspectRatio: `${w} / ${h}` }}>
+                {item.ratio}
+              </span>
+              <b>{item.label}</b>
+              {item.note && <small>{item.note}</small>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+type MatrixCell = boolean | string;
+
+// A grid of checks: rows against columns, e.g. roles and what they may do.
+// A cell is true (✓), false (empty) or a short text. On phones a small grid
+// stays a table; a wider one becomes a card per row that lists only what the row has.
+export function Matrix({
+  head,
+  rows,
+  links,
+  note,
+}: {
+  head: string[];
+  rows: [string, ...MatrixCell[]][];
+  links?: (string | undefined)[];
+  note?: string;
+}) {
+  const label = (name: string, r: number) =>
+    links?.[r] ? (
+      <a href={links[r]} target="_blank" rel="noopener noreferrer">
+        {name} ↗
+      </a>
+    ) : (
+      name
+    );
+  // Up to three columns fit a phone, so the table stays a table there.
+  const small = head.length <= 4;
+  return (
+    <div className={styles.matrixWrap}>
+      <div className={`${styles.table} ${styles.matrix} ${small ? styles.matrixSmall : ""}`}>
+        <table>
+          <thead>
+            <tr>
+              {head.map((cell, i) => (
+                <th key={cell} scope="col" className={i > 0 ? styles.matrixCol : undefined}>
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, ...cells], r) => (
+              <tr key={name}>
+                <th scope="row">{label(name, r)}</th>
+                {cells.map((cell, i) => (
+                  <td key={head[i + 1]} className={styles.matrixCell}>
+                    {cell === true ? (
+                      <span className={styles.check} aria-label="Yes">
+                        ✓
+                      </span>
+                    ) : cell === false ? (
+                      <span className={styles.no} aria-label="No">
+                        –
+                      </span>
+                    ) : (
+                      <span className={styles.cellText}>{cell}</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {!small && (
+        <ul className={styles.matrixCards}>
+          {rows.map(([name, ...cells], r) => (
+            <li key={name}>
+              <b>{label(name, r)}</b>
+              <ul>
+                {cells.map((cell, i) =>
+                  cell === false ? null : (
+                    <li key={head[i + 1]}>{cell === true ? head[i + 1] : `${head[i + 1]}: ${cell}`}</li>
+                  ),
+                )}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+      {note && <p className={styles.workflowNote}>{note}</p>}
+    </div>
+  );
+}
+
+type Banner = {
+  label: string;
+  height: "short" | "tall";
+  // e.g. "bottom-left", "middle-center"
+  position: string;
+  shade: "black" | "blue";
+};
+
+// Small drawings of hero banners: their height, where the text sits (one of nine
+// places, shown as dots) and the shade behind the text.
+export function BannerPreview({ items }: { items: Banner[] }) {
+  const places = ["top", "middle", "bottom"].flatMap((v) => ["left", "center", "right"].map((h) => `${v}-${h}`));
+  return (
+    <ul className={styles.banners}>
+      {items.map((item) => (
+        <li key={item.label}>
+          <div
+            className={`${styles.banner} ${item.height === "tall" ? styles.bannerTall : ""} ${item.shade === "blue" ? styles.shadeBlue : ""}`}
+            data-pos={item.position}
+          >
+            {places.map((place) => (
+              <span key={place} className={styles.place}>
+                {place === item.position ? (
+                  <span className={styles.bannerText}>
+                    <i />
+                    <i />
+                    <em />
+                  </span>
+                ) : (
+                  <span className={styles.dot} />
+                )}
+              </span>
+            ))}
+          </div>
+          <b>{item.label}</b>
+          <small>
+            Text {item.position.replace("-", " ")} · {item.shade} shade
+          </small>
+        </li>
+      ))}
+    </ul>
+  );
+}

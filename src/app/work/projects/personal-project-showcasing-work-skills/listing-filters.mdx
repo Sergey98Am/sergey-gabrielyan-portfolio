@@ -27,17 +27,17 @@ Open the real pages on the live site.
 Every list searches its own small index, so its filters match its content.
 
 <DetailsBlock>
-    <FactTable
-        head={["List", "Filters"]}
+    <Matrix
+        head={["List", "Search", "Dates", "Category", "Type", "Audience", "Role", "Language"]}
         links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/documents", "https://live-serggab-university.pantheonsite.io/videos", "https://live-serggab-university.pantheonsite.io/staff", "https://live-serggab-university.pantheonsite.io/conferences", "https://live-serggab-university.pantheonsite.io/publications"]}
         rows={[
-            ["News", "Search, Dates, Category"],
-            ["Events", "Search, Dates, Category, Type, Audience"],
-            ["Documents", "Search, Dates, Type"],
-            ["Videos", "Search, Dates, Category"],
-            ["Staff", "Search, Role"],
-            ["Conferences", "Search, Dates"],
-            ["Publications", "Search, Years, Type, Language"],
+            ["News", true, true, true, false, false, false, false],
+            ["Events", true, true, true, true, true, false, false],
+            ["Documents", true, true, false, true, false, false, false],
+            ["Videos", true, true, true, false, false, false, false],
+            ["Staff", true, false, false, false, false, true, false],
+            ["Conferences", true, true, false, false, false, false, false],
+            ["Publications", true, "Years", false, true, false, false, true],
         ]}
     />
     <Explained

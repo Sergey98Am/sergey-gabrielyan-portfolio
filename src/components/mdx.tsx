@@ -32,7 +32,7 @@ import {LightboxCarouselModal} from "@/components/LightboxCarouselModal";
 import {LinkGroup} from "@/components/LinkGroup";
 import { SkillSections } from "@/components/SkillSections";
 import { DetailsModal } from "@/components/details/DetailsModal";
-import { Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Modules, Parts, Relation, Workflow, YamlLink } from "@/components/details/Diagrams";
+import { BannerPreview, Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Matrix, Modules, Parts, Relation, Shapes, Workflow, YamlLink } from "@/components/details/Diagrams";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -226,6 +226,9 @@ const components = {
   Chips,
   Workflow,
   Modules,
+  Shapes,
+  Matrix,
+  BannerPreview,
 };
 
 type CustomMDXProps = MDXRemoteProps & {
