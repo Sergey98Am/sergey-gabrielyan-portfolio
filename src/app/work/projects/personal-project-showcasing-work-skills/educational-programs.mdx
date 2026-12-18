@@ -47,16 +47,20 @@ Every program belongs to one faculty or one department, chosen when the program 
 
 ### Degree pages made automatically
 
-The editor only ticks the degrees a program offers. The site creates a page for each one and keeps the list in step.
+The editor can tick degrees when creating a program. For each ticked degree, the site creates a separate page with the name of that degree.
+
+This means that when the editor creates different programs and ticks the same degree in them, each program gets its own page with the name of that degree.
+
+The editor can edit these pages and write a different description on each one. This way, every program with that degree has its own description and content.
 
 <DetailsBlock>
     <FactTable
         head={["When the editor…", "What the site does"]}
         rows={[
-            ["Ticks a degree", "Creates its page inside the program, in English and Armenian, as a draft for review"],
+            ["Ticks a degree", "Creates its page in English and Armenian, as a draft for review"],
             ["Unticks a degree", "Deletes that degree's page"],
-            ["Renames a degree", "Keeps the page, because it is linked to the degree, not to its name"],
-            ["Deletes a program", "Removes the degree pages it created"],
+            ["Renames a degree", "Keeps the page, because it is linked to the degree by ID, not by name"],
+            ["Deletes a program", "Deletes the degree pages made for it"],
         ]}
     />
     <Explained
@@ -66,9 +70,9 @@ The editor only ticks the degrees a program offers. The site creates a page for 
         rows={[
             ["A program can offer several degrees", "Cardinality: Unlimited"],
             ["A program needs at least one degree", "Required: Yes"],
-            ["Each degree knows its short name and level", "Term fields: Degree Abbreviation, Degree Level"],
+            ["Each degree has a short name", "Term field: Degree Abbreviation"],
         ]}
-        note="Degree pages added by hand are never changed or deleted by the site."
+        note="Degree pages can’t be created by hand. They are made only by ticking degrees."
     />
 </DetailsBlock>
 
@@ -76,18 +80,87 @@ The editor only ticks the degrees a program offers. The site creates a page for 
 
 <DetailsItem>
 
-### Programs listed by level
+### Degree levels
+
+Each degree, such as Bachelor of Arts, has a level: undergraduate or graduate. The editor chooses it when creating the degree, then can tick it in a program, and the site uses the level to show programs and their degrees in the right list.
+
+<DetailsBlock>
+    <Workflow
+        lanes={[
+            {
+                label: "Bachelor’s degree",
+                nodes: ["Bachelor of Arts", "Undergraduate", "Undergraduate list"],
+                links: [
+                    { action: "Level chosen", who: "Editor" },
+                    { action: "Shown in", who: "The site" },
+                ],
+            },
+            {
+                label: "Master’s degree",
+                nodes: ["Master of Arts", "Graduate", "Graduate list"],
+                links: [
+                    { action: "Level chosen", who: "Editor" },
+                    { action: "Shown in", who: "The site" },
+                ],
+            },
+        ]}
+        note="A program with both degrees is shown in both lists."
+    />
+    <Explained
+        field="field_program_degree_level"
+        introStart="The level is chosen in "
+        introEnd=" on the degree."
+        rows={[
+            ["Only undergraduate or graduate can be chosen", "Allowed values: Undergraduate, Graduate"],
+            ["A degree can’t have two levels", "Cardinality: 1"],
+            ["A degree can’t be saved without a level", "Required: Yes"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Programs on faculty and department pages
 
 A faculty or department page lists its programs in two groups, undergraduate and graduate.
 
 <DetailsBlock>
     <Explained
         rows={[
-            ["Shows the programs of the unit whose page it is on", "Views contextual filter: Unit reference"],
-            ["Splits them into undergraduate and graduate", "Two block displays of one view"],
-            ["Can also show a faculty’s departments’ programs, or a department’s faculty’s", "Block setting: Programs to show"],
-            ["Says which department each program comes from in a faculty’s combined list", "Unit label on the program card"],
+            ["Each faculty or department page shows only its own programs", "Views contextual filter: Unit reference"],
+            ["Shows undergraduate and graduate programs in separate lists", "Views filter: Degree level, one per block display"],
+            ["Can also show programs from the related faculty or departments", "Custom block setting: Programs to show"],
+            ["Shows where each program comes from: a label on faculty pages, a faculty link on department pages", "Custom hooks and block: ProgramCardUnitLabelHooks, ProgramsByLevelBlock"],
         ]}
+    />
+    <ScopePreview
+        setting="Programs to show"
+        list="Undergraduate programs"
+        items={[
+            {
+                label: "On a faculty page",
+                page: "Faculty of Arts and Humanities",
+                start: 1,
+                options: [
+                    { label: "Show faculty programs", programs: [{ name: "Liberal Arts" }] },
+                    { label: "Show faculty programs with its departments’ programs", programs: [{ name: "Liberal Arts" }, { name: "History", unit: "Department of History" }, { name: "Music", unit: "Department of Music" }] },
+                    { label: "Show only its departments’ programs", programs: [{ name: "History", unit: "Department of History" }, { name: "Music", unit: "Department of Music" }] },
+                ],
+            },
+            {
+                label: "On a department page",
+                page: "Department of History",
+                start: 1,
+                options: [
+                    { label: "Show department programs", programs: [{ name: "History" }] },
+                    { label: "Show department programs with parent faculty programs", subtitle: "Faculty of Arts and Humanities", programs: [{ name: "History" }, { name: "Liberal Arts" }] },
+                    { label: "Show only parent faculty programs", subtitle: "Faculty of Arts and Humanities", programs: [{ name: "Liberal Arts" }] },
+                ],
+            },
+        ]}
+        note="The first option is the default."
     />
 </DetailsBlock>
 
