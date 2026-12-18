@@ -1342,3 +1342,224 @@
         border-color: #dfe7f0;
     }
 }
+
+// ---------- Scope preview: an admin setting and the page it changes ----------
+
+.scope {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.scopeItems {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 28px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // Each column shares the grid's rows (label, admin box, arrow, page box),
+    // so the boxes and arrows line up across columns whatever their heights.
+    > li {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        min-width: 0;
+    }
+
+    ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    small {
+        overflow-wrap: anywhere;
+        font-family: var(--font-code);
+        font-size: 12px;
+        color: var(--neutral-on-background-weak);
+    }
+
+    b {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--neutral-on-background-strong);
+    }
+}
+
+.scopeLabel {
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.scopeAdmin,
+.scopePage {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 18px 22px 20px;
+    border: 1px solid var(--neutral-alpha-medium);
+    border-radius: 4px;
+}
+
+// A grey top edge marks the admin settings, a blue one the page visitors see.
+.scopeAdmin {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    border-top: 2px solid var(--neutral-on-background-weak);
+
+    ul {
+        gap: 10px;
+    }
+
+    // The legend sits inside the box, under "Site admin", like a normal heading.
+    legend {
+        float: left;
+        width: 100%;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--neutral-on-background-strong);
+
+        + * {
+            clear: both;
+        }
+    }
+
+    label {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--neutral-on-background-weak);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--neutral-on-background-strong);
+        }
+    }
+
+    input {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        margin: 3px 0 0;
+        border: 1.5px solid var(--neutral-alpha-strong);
+        border-radius: 50%;
+        appearance: none;
+        cursor: pointer;
+
+        &:checked {
+            border-color: var(--brand-on-background-medium);
+            background: radial-gradient(circle, var(--brand-on-background-medium) 0 3px, transparent 3.5px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--brand-on-background-medium);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.scopeAdmin li.scopeOn label {
+    font-weight: 600;
+    color: var(--neutral-on-background-strong);
+}
+
+.scopeSubtitle {
+    margin-top: -2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-on-background-medium);
+}
+
+.scopeArrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 10px 22px;
+
+    i {
+        position: relative;
+        width: 1.5px;
+        height: 20px;
+        background: var(--brand-on-background-medium);
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -1px;
+            border: 5px solid transparent;
+            border-top: 7px solid var(--brand-on-background-medium);
+            border-bottom: 0;
+            transform: translateX(-50%);
+        }
+    }
+}
+
+.scopePage {
+    flex: 1;
+    border-top: 2px solid var(--brand-on-background-medium);
+
+    li {
+        display: grid;
+        gap: 2px;
+        padding: 10px 14px;
+        border-radius: 3px;
+        background: var(--neutral-background-medium);
+        font-size: 14px;
+        color: var(--neutral-on-background-strong);
+    }
+}
+
+.scopeLists {
+    display: grid;
+}
+
+// All lists share one cell, so the cell is as tall as the longest; the hidden
+// ones keep their space but can't be seen or read out.
+.scopeList {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+    gap: 10px;
+
+    &[hidden] {
+        display: grid;
+        visibility: hidden;
+    }
+}
+
+// "Try it" badge in the admin box's top corner.
+.scopeTry {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    padding: 1px 9px;
+    border: 1px solid var(--brand-on-background-medium);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-on-background-medium);
+}
+
+.scopeText {
+    display: grid;
+
+    > span {
+        grid-area: 1 / 1;
+    }
+
+    > span:last-child {
+        visibility: hidden;
+        font-weight: 600;
+    }
+}
