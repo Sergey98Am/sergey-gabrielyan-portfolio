@@ -1,4 +1,13 @@
-A Site Section is a standalone area of the site, like the Innovation Center, with its own pages, staff, menu and look.
+A Site Section is a standalone area of the site, like the Innovation Center, with its own pages, staff and menu, and it can have its own look.
+
+<Terms
+    items={[
+        ["Theme", "the look of a site: colors, fonts, layout"],
+        ["Sub-theme", "a theme built on top of another theme"],
+        ["Group", "part of a site with its own content, staff and menu"],
+        ["Theme Switcher", "a module that picks which theme a page uses"],
+    ]}
+/>
 
 <DetailsItem line={false}>
 
@@ -24,7 +33,7 @@ Open the real pages on the live site.
 
 ### A section works like a small site
 
-A section is built the same way as a faculty or a department, so it has the same tools: its own content, staff, approval and menu.
+A section is built the same way as a [faculty or a department](/work/personal-project-showcasing-work-skills/faculties-and-departments), so it has the same tools: its own content, staff, approval and menu.
 
 <DetailsBlock>
     <Parts
@@ -33,7 +42,7 @@ A section is built the same way as a faculty or a department, so it has the same
             ["Its own content", ["Documents", "Events", "News", "Pages", "People", "Videos"]],
             ["Its own roles", ["Author", "Editor", "Administrator"]],
             ["Its own menu", ["English", "Armenian"]],
-            ["Its own look", ["Section theme"]],
+            ["Its look", ["Main theme", "Or its own sub-theme"]],
         ]}
     />
 </DetailsBlock>
@@ -42,16 +51,15 @@ A section is built the same way as a faculty or a department, so it has the same
 
 <DetailsItem>
 
-### Its own theme
+### Can have its own theme
 
-Every page of the section opens in the section's theme, including news, events and pages that live at other addresses.
+I built a sub-theme for the Innovation Center and connected it to that Site Section. All of [this](https://live-serggab-university.pantheonsite.io/innovation-center) section's pages open in this theme style, such as news, events, videos, documents and so on.
 
 <DetailsBlock>
     <Explained
         rows={[
-            ["The site picks the theme by the section a page belongs to, not by its address", "Theme Switcher rule with a custom Site Section condition"],
-            ["The condition finds the section from the page itself, or from the group of the content shown", "Route parameter: group, or the node’s group relationship"],
-            ["Turning on another section only needs a new rule with its path", "Rule setting: path /innovation-center"],
+            ["A Theme Switcher rule turns on the theme and finds the section by its path", "Theme Switcher rule with a custom condition: innovation-center theme, Site Section, path /innovation-center"],
+            ["A new section can get its own theme too: once the theme is built, a Theme Switcher rule connects it to the section", "Theme Switcher: one rule per section"],
         ]}
     />
 </DetailsBlock>
@@ -62,7 +70,7 @@ Every page of the section opens in the section's theme, including news, events a
 
 ### Only the differences
 
-The section theme builds on the main theme. It changes only what looks different, so fixes to the main theme reach the section too.
+The section theme reuses the main theme and only changes what's different. So a fix in the main theme also fixes the section.
 
 <DetailsBlock>
     <Relation from="Innovation Center" fromType="sub-theme" label="builds on" to="SergGab University" toType="main theme" />

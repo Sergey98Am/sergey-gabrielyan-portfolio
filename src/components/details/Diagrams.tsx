@@ -448,3 +448,21 @@ export function BannerPreview({ items }: { items: Banner[] }) {
     </ul>
   );
 }
+
+// Short meanings of the technical words used on a page, for readers who don't know them.
+// Always open and kept small: a label, then term and meaning in two columns.
+export function Terms({ items }: { items: [string, string][] }) {
+  return (
+    <section className={styles.terms} aria-labelledby="terms-title">
+      <h2 id="terms-title">Terms used on this page</h2>
+      <dl>
+        {items.map(([term, meaning]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
