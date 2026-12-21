@@ -1,5 +1,6 @@
 import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
 import React, { ReactNode } from "react";
+import Link from "next/link";
 import { slugify as transliterate } from "transliteration";
 
 import {
@@ -33,7 +34,7 @@ import {LinkGroup} from "@/components/LinkGroup";
 import { SkillSections } from "@/components/SkillSections";
 import { DetailsModal } from "@/components/details/DetailsModal";
 import { ScopePreview } from "@/components/details/ScopePreview";
-import { BannerPreview, Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Matrix, Modules, Parts, Relation, Shapes, Workflow, YamlLink } from "@/components/details/Diagrams";
+import { BannerPreview, Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Matrix, Modules, Parts, Relation, Shapes, Terms, Workflow, YamlLink } from "@/components/details/Diagrams";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -41,11 +42,13 @@ type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 function CustomLink({ href, children, ...props }: CustomLinkProps) {
+  // Internal links use Next's Link, so they look like other text links
+  // (SmartLink adds side margins that leave a wider space before the link).
   if (href.startsWith("/")) {
     return (
-      <SmartLink href={href} {...props}>
+      <Link href={href} {...props}>
         {children}
-      </SmartLink>
+      </Link>
     );
   }
 
@@ -231,6 +234,7 @@ const components = {
   Matrix,
   BannerPreview,
   ScopePreview,
+  Terms,
 };
 
 type CustomMDXProps = MDXRemoteProps & {
