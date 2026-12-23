@@ -1,0 +1,106 @@
+News, events, documents and the other content types share one base: each has a list for the whole site and one for every faculty, department and section.
+
+## How it's built
+
+<DetailsItem>
+
+### What each type uses
+
+The same parts, switched on where a content type needs them.
+
+<DetailsBlock>
+    <Matrix
+        head={["Content", "Sitewide list", "List per unit", "Show sitewide", "Related items"]}
+        links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/documents", "https://live-serggab-university.pantheonsite.io/videos", "https://live-serggab-university.pantheonsite.io/staff", "https://live-serggab-university.pantheonsite.io/conferences", "https://live-serggab-university.pantheonsite.io/publications"]}
+        rows={[
+            ["News", true, true, true, true],
+            ["Events", true, true, true, true],
+            ["Documents", true, true, true, false],
+            ["Videos", true, true, true, false],
+            ["Staff", true, true, false, "Colleagues"],
+            ["Conferences", true, true, true, false],
+            ["Publications", true, true, false, false],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### For the unit or for the whole site
+
+Content made in a unit stays on that unit's pages, unless the editor asks to show it sitewide. That needs a second approval, explained on the [Sitewide Approval](/work/personal-project-showcasing-work-skills/sitewide-approval) page.
+
+<DetailsBlock>
+    <Explained
+        field="field_show_sitewide"
+        introStart="A checkbox, "
+        introEnd=", decides where an item is listed."
+        rows={[
+            ["New items in a unit start as the unit’s own", "Default: off"],
+            ["Ticking it also lists the item on the main page, like News or Events", "Needs a second approval first"],
+            ["Items made outside any unit are always sitewide, so the box is hidden", "Default: on, field hidden"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists from one search
+
+The sitewide list and the unit lists are the same search. On a unit's page it only shows that unit's items. The filters are explained on the [Listing Filters](/work/personal-project-showcasing-work-skills/listing-filters) page.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The unit is taken from the page address", "Views contextual filter"],
+            ["Each content type has its own search index", "Search API"],
+        ]}
+        note="Publications have the same two lists, but they are read live from an API, so they have no index."
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## What's special about each
+
+Each type has its own page with what is different about it.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "News", href: "/work/personal-project-showcasing-work-skills/news", note: "Authors and related news" },
+            { label: "Events", href: "/work/personal-project-showcasing-work-skills/events", note: "Time zones and online events" },
+            { label: "Conferences", href: "/work/personal-project-showcasing-work-skills/conferences", note: "Run by the organizer’s staff" },
+            { label: "Documents", href: "/work/personal-project-showcasing-work-skills/documents", note: "Files open on the page" },
+            { label: "Videos", href: "/work/personal-project-showcasing-work-skills/videos", note: "Lengths filled in automatically" },
+            { label: "Staff", href: "/work/personal-project-showcasing-work-skills/staff", note: "Employees, guests and colleagues" },
+            { label: "Publications", href: "/work/personal-project-showcasing-work-skills/publications", note: "Read live from an API" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    custom={[
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Views"]}
+/>
+
+</DetailsItem>

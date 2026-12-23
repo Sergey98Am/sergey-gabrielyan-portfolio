@@ -1,0 +1,113 @@
+Events can be on campus or online, in any time zone, and each one suggests related events. They are listed sitewide and per unit, [like all content](/work/personal-project-showcasing-work-skills/how-content-works).
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "Events", href: "https://live-serggab-university.pantheonsite.io/events", note: "Sitewide events, with filters" },
+            { label: "Events of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/events", note: "One faculty's own events" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### Events in any time zone
+
+An online event can happen anywhere, so its time is shown in the event's own time zone.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The time is shown where the event happens, with a label like “Berlin (GMT+2)”", "Smart Date field with a time zone"],
+            ["Ticking “Online event” hides the address, without reloading the form", "AJAX on the event form"],
+            ["Saving an online event clears an old address, in every language", "Presave hook"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### What an event holds
+
+Visitors can find events by topic, by kind and by who they are for.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["One or more categories", "Taxonomy: Event categories, required"],
+            ["A type", "Taxonomy: Event types, required"],
+            ["An audience, if the event is for someone specific", "Taxonomy: Event audience, optional"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Related events
+
+Related events are picked the same way as [related news](/work/personal-project-showcasing-work-skills/news#related-news), with two differences.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Events that have ended are never suggested", "Views filter: end date is now or later"],
+            ["Pinned events first, then the soonest", "Sort: Sticky, then date"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists
+
+The same events fill a sitewide list and one list per unit.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/events"]}
+        rows={[
+            ["Events", "Sitewide events, soonest first", "Search, Dates, Category, Type, Audience"],
+            ["A unit’s events", "Only the unit’s own events", "Search, Dates, Category, Type, Audience"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+        { name: "Smart Date", href: "https://www.drupal.org/project/smart_date" },
+        { name: "Address", href: "https://www.drupal.org/project/address" },
+    ]}
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Views", "Taxonomy"]}
+/>
+
+</DetailsItem>
