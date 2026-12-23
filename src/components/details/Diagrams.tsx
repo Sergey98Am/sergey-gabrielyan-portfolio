@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ReactNode } from "react";
 import styles from "./Details.module.scss";
 
@@ -212,18 +213,33 @@ export function FactTable({ head, rows, links }: { head: string[]; rows: string[
 
 type LiveLink = { label: string; href: string; note: string };
 
-// Links to real pages on the live site, each in a small box with a short note.
+// Links to real pages, each in a small box with a short note.
+// Live site pages open in a new tab (↗), pages of this portfolio in the same one (→).
 export function LiveLinks({ items }: { items: LiveLink[] }) {
   return (
     <ul className={styles.liveLinks}>
-      {items.map((item) => (
-        <li key={item.href}>
-          <a href={item.href} target="_blank" rel="noopener noreferrer">
-            <span className={styles.liveLabel}>{item.label} ↗</span>
+      {items.map((item) => {
+        const internal = item.href.startsWith("/");
+        const content = (
+          <>
+            <span className={styles.liveLabel}>
+              {item.label} {internal ? "→" : "↗"}
+            </span>
             <span className={styles.liveNote}>{item.note}</span>
-          </a>
-        </li>
-      ))}
+          </>
+        );
+        return (
+          <li key={item.href}>
+            {internal ? (
+              <Link href={item.href}>{content}</Link>
+            ) : (
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {content}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

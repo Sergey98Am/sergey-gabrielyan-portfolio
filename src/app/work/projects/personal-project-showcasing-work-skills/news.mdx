@@ -1,0 +1,96 @@
+Every news item has an author from the staff profiles and suggests related news. News is listed sitewide and per unit, [like all content](/work/personal-project-showcasing-work-skills/how-content-works).
+
+<DetailsItem line={false}>
+
+## On the live site
+
+Open the real pages on the live site.
+
+<DetailsBlock>
+    <LiveLinks
+        items={[
+            { label: "News", href: "https://live-serggab-university.pantheonsite.io/news", note: "Sitewide news, with filters" },
+            { label: "News of Arts & Humanities", href: "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/news", note: "One faculty's own news" },
+            { label: "One news item", href: "https://live-serggab-university.pantheonsite.io/news/arts-faculty-launches-global-collaboration", note: "With related news from its faculty" },
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+## How it's built
+
+<DetailsItem>
+
+### What a news item holds
+
+A news item has a photo, a date, categories and an author.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["The author is picked from the staff profiles", "Entity reference: Person, required"],
+            ["One or more categories", "Taxonomy: News categories, required"],
+            ["The date of the news", "Field: Date, required"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Related news
+
+Under each news item, the site suggests others on the same topic, from the same place.
+
+<DetailsBlock>
+    <Explained
+        rows={[
+            ["Up to five items that share at least one category", "Views contextual filter: the item’s terms, any of them"],
+            ["A unit’s item suggests the unit’s items, a sitewide item suggests sitewide ones", "Custom block picks the view display by Show sitewide"],
+            ["Never the item you are reading", "Contextual filter: node ID, excluded"],
+            ["Pinned news first, then the newest", "Sort: Sticky, then date"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+### Two lists
+
+The same news fills a sitewide list and one list per unit.
+
+<DetailsBlock>
+    <FactTable
+        head={["List", "Shows", "Filters"]}
+        links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/faculties/faculty-arts-humanities/news"]}
+        rows={[
+            ["News", "Sitewide news, newest first", "Search, Dates, Category"],
+            ["A unit’s news", "Only the unit’s own news", "Search, Dates, Category"],
+        ]}
+    />
+</DetailsBlock>
+
+</DetailsItem>
+
+<DetailsItem>
+
+## Modules
+
+<Modules
+    contrib={[
+        { name: "Group", href: "https://www.drupal.org/project/group" },
+        { name: "Search API", href: "https://www.drupal.org/project/search_api" },
+        { name: "Facets", href: "https://www.drupal.org/project/facets" },
+    ]}
+    custom={[
+        { name: "SergGab Common", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_common" },
+        { name: "SergGab Workflow", href: "https://gitlab.com/sergey.gabrielyan1998/serggab-university/-/tree/master/web/modules/custom/serggab_workflow" },
+    ]}
+    core={["Views", "Taxonomy"]}
+/>
+
+</DetailsItem>
