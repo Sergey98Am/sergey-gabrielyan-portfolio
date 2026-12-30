@@ -34,7 +34,7 @@ import {LinkGroup} from "@/components/LinkGroup";
 import { SkillSections } from "@/components/SkillSections";
 import { DetailsModal } from "@/components/details/DetailsModal";
 import { ScopePreview } from "@/components/details/ScopePreview";
-import { BannerPreview, Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Matrix, Modules, Parts, Relation, Shapes, Terms, Workflow, YamlLink } from "@/components/details/Diagrams";
+import { BannerPreview, Chips, DetailsBlock, DetailsItem, Explained, FactCard, FactTable, LiveLinks, Matrix, Modules, Parts, Relation, Shapes, Shared, Terms, Workflow, YamlLink } from "@/components/details/Diagrams";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -234,6 +234,7 @@ const components = {
   Matrix,
   BannerPreview,
   ScopePreview,
+  Shared,
   Terms,
 };
 
