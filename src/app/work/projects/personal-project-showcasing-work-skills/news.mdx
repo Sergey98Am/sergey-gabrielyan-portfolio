@@ -1,4 +1,19 @@
-Every news item has an author from the staff profiles and suggests related news. News is listed sitewide and per unit, [like all content](/work/personal-project-showcasing-work-skills/how-content-works).
+Every news item has an author from the staff profiles and shows other news sharing the same category on its page. News is listed sitewide and for each unit and section, [like all content](/work/personal-project-showcasing-work-skills/how-content-works).
+
+<Terms
+    items={[
+        ["Unit", "a faculty or a department"],
+        ["Section", "an area with its own pages, staff and menu"],
+        ["Sitewide", "for the whole site, not only one unit or section"],
+        ["Field", "one piece of information on an item"],
+        ["Entity reference", "a field that links one item to another"],
+        ["Taxonomy", "Drupal’s lists of categories"],
+        ["Views", "the Drupal tool that builds lists"],
+        ["Contextual filter", "a list filter that takes its value from the page"],
+        ["Block", "a box of content placed on a page"],
+        ["Node ID", "the number Drupal gives each page"],
+    ]}
+/>
 
 <DetailsItem line={false}>
 
@@ -29,9 +44,9 @@ A news item has a photo, a date, categories and an author.
 <DetailsBlock>
     <Explained
         rows={[
-            ["The author is picked from the staff profiles", "Entity reference: Person, required"],
+            ["The author is picked from the staff profiles, not from the site’s user accounts. This way the author can be a guest or someone without an account, and the name links to their profile.", "Entity reference: Person, required"],
             ["One or more categories", "Taxonomy: News categories, required"],
-            ["The date of the news", "Field: Date, required"],
+            ["The editor can choose any date. For example, if something happened last week but the news is added today, it can still show last week’s date.", "Field: Date, required, today by default"],
         ]}
     />
 </DetailsBlock>
@@ -42,15 +57,15 @@ A news item has a photo, a date, categories and an author.
 
 ### Related news
 
-Under each news item, the site suggests others on the same topic, from the same place.
+Each news page shows related news sharing the same category.
 
 <DetailsBlock>
     <Explained
         rows={[
-            ["Up to five items that share at least one category", "Views contextual filter: the item’s terms, any of them"],
-            ["A unit’s item suggests the unit’s items, a sitewide item suggests sitewide ones", "Custom block picks the view display by Show sitewide"],
-            ["Never the item you are reading", "Contextual filter: node ID, excluded"],
-            ["Pinned news first, then the newest", "Sort: Sticky, then date"],
+            ["Up to five related stories, sharing at least one category", "Views contextual filter: the item’s terms, any of them"],
+            ["News from a unit or section shows related news from the same place. Sitewide news shows other sitewide news.", "Custom block picks the view display by Show sitewide"],
+            ["The current news is excluded from the related news, to avoid repetition.", "Contextual filter: node ID, excluded"],
+            ["Pinned news comes first, then the newest. News is pinned with a checkbox in the form, when creating or editing it.", "Sort: Sticky, then date"],
         ]}
     />
 </DetailsBlock>
