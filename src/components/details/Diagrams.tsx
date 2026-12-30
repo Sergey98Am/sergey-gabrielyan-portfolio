@@ -482,3 +482,29 @@ export function Terms({ items }: { items: [string, string][] }) {
     </section>
   );
 }
+
+// `feature` in plain words, the items it applies to, and an optional exception under them.
+type SharedFeature = { feature: string; items: string[]; note?: string };
+
+// What several things have in common: one sentence per row, next to the things it is true for.
+export function Shared({ rows }: { rows: SharedFeature[] }) {
+  return (
+    <dl className={styles.shared}>
+      {rows.map(({ feature, items, note }) => (
+        <div key={feature}>
+          <dt>{feature}</dt>
+          <dd>
+            <div className={styles.partsRow}>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            {note && <small>{note}</small>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

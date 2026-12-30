@@ -31,6 +31,11 @@
     margin-top: 12px;
 }
 
+// An item with only a description: the same space below as after a block.
+.item > span:last-child {
+    margin-bottom: 16px;
+}
+
 // The content starts a bit further down than the description.
 .item > .block,
 .item > .modules {
@@ -1597,6 +1602,56 @@
 
     dd {
         margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--neutral-on-background-weak);
+    }
+}
+
+
+// ---------- Shared: a sentence on the left, the things it is true for on the right ----------
+
+.shared {
+    width: 100%;
+    margin: 0;
+
+    > div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 8px 24px;
+        padding: 14px 0;
+
+        @include s {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    > div:first-child {
+        padding-top: 0;
+    }
+
+    > div:last-child {
+        padding-bottom: 0;
+    }
+
+    > div + div {
+        border-top: 1px solid var(--neutral-alpha-medium);
+    }
+
+    dt {
+        font-size: 16px;
+        line-height: 1.45;
+        color: var(--neutral-on-background-strong);
+    }
+
+    dd {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+    }
+
+    dd > small {
         font-size: 14px;
         line-height: 1.45;
         color: var(--neutral-on-background-weak);

@@ -1,25 +1,32 @@
-News, events, documents and the other content types share one base: each has a list for the whole site and one for every faculty, department and section.
+News, events, documents and the other content types share one base: each has a list for the whole site and one for every faculty, department and section. Content from a unit or section needs a central editor's approval to also be on the sitewide list.
+
+<Terms
+    items={[
+        ["Content type", "a kind of content, like News or Events"],
+        ["Unit", "a faculty or a department"],
+        ["Sitewide", "for the whole site, not only one unit or section"],
+        ["Field", "one piece of information on an item"],
+        ["Views", "the Drupal tool that builds lists"],
+        ["API", "a way for one system to read data from another"],
+    ]}
+/>
 
 ## How it's built
 
 <DetailsItem>
 
-### What each type uses
+### What they have in common
 
-The same parts, switched on where a content type needs them.
+Most content types work the same way. Here is what they share.
 
 <DetailsBlock>
-    <Matrix
-        head={["Content", "Sitewide list", "List per unit", "Show sitewide", "Related items"]}
-        links={["https://live-serggab-university.pantheonsite.io/news", "https://live-serggab-university.pantheonsite.io/events", "https://live-serggab-university.pantheonsite.io/documents", "https://live-serggab-university.pantheonsite.io/videos", "https://live-serggab-university.pantheonsite.io/staff", "https://live-serggab-university.pantheonsite.io/conferences", "https://live-serggab-university.pantheonsite.io/publications"]}
+    <Shared
         rows={[
-            ["News", true, true, true, true],
-            ["Events", true, true, true, true],
-            ["Documents", true, true, true, false],
-            ["Videos", true, true, true, false],
-            ["Staff", true, true, false, "Colleagues"],
-            ["Conferences", true, true, true, false],
-            ["Publications", true, true, false, false],
+            { feature: "Has a main list for the whole site", items: ["All seven types"] },
+            { feature: "Has a list on each faculty, department and section page", items: ["All seven types"], note: "Publications: only faculties and departments" },
+            { feature: "Units and sections can have their own. A central editor approves what also goes on the main list.", items: ["News", "Events", "Documents", "Videos", "Conferences"] },
+            { feature: "Each page shows similar items sharing the same category", items: ["News", "Events"] },
+            { feature: "Each profile shows colleagues from the same unit or section", items: ["Staff"] },
         ]}
     />
 </DetailsBlock>
@@ -28,19 +35,18 @@ The same parts, switched on where a content type needs them.
 
 <DetailsItem>
 
-### For the unit or for the whole site
+### For a unit, a section or the whole site
 
-Content made in a unit stays on that unit's pages, unless the editor asks to show it sitewide. That needs a second approval, explained on the [Sitewide Approval](/work/personal-project-showcasing-work-skills/sitewide-approval) page.
+Content from a unit or section needs a second approval to be on the main list, explained on the [Sitewide Approval](/work/personal-project-showcasing-work-skills/sitewide-approval) page.
 
 <DetailsBlock>
     <Explained
         field="field_show_sitewide"
         introStart="A checkbox, "
-        introEnd=", decides where an item is listed."
+        introEnd=", decides if content is only on its unit or section list, or also on the main list."
         rows={[
-            ["New items in a unit start as the unit’s own", "Default: off"],
-            ["Ticking it also lists the item on the main page, like News or Events", "Needs a second approval first"],
-            ["Items made outside any unit are always sitewide, so the box is hidden", "Default: on, field hidden"],
+            ["New content in a unit or section starts with it off", "Default: off"],
+            ["Content made outside any unit or section is always sitewide, so the box is hidden", "Default: on, field hidden"],
         ]}
     />
 </DetailsBlock>
@@ -49,19 +55,9 @@ Content made in a unit stays on that unit's pages, unless the editor asks to sho
 
 <DetailsItem>
 
-### Two lists from one search
+### Searching the lists
 
-The sitewide list and the unit lists are the same search. On a unit's page it only shows that unit's items. The filters are explained on the [Listing Filters](/work/personal-project-showcasing-work-skills/listing-filters) page.
-
-<DetailsBlock>
-    <Explained
-        rows={[
-            ["The unit is taken from the page address", "Views contextual filter"],
-            ["Each content type has its own search index", "Search API"],
-        ]}
-        note="Publications have the same two lists, but they are read live from an API, so they have no index."
-    />
-</DetailsBlock>
+Visitors can search and filter the main list and the unit and section lists in the same way, but the listing appearance can be different. The filters are explained on the [Listing Filters](/work/personal-project-showcasing-work-skills/listing-filters) page.
 
 </DetailsItem>
 
